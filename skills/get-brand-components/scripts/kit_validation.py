@@ -1,5 +1,6 @@
 """Validation shared by brand rendering and cache verification."""
 import hashlib
+import json
 import math
 import re
 from pathlib import Path
@@ -190,7 +191,60 @@ def surface_issues(render):
     return issues
 
 
+# ─── Variants ───────────────────────────────────────────────────────────
+
+# A brand may keep a second, complete kit for the other mode (a light kit beside a dark site's kit).
+# A kit without the field is the brand's only kit, or its default one.
+VARIANTS = ('light', 'dark')
+
+
+def kit_variant(man):
+    """The variant a manifest declares, or None. Raises on a value outside VARIANTS."""
+    variant = man.get('variant')
+    if variant is None:
+        return None
+    if variant not in VARIANTS:
+        raise ValueError(f'manifest.variant must be one of {VARIANTS}')
+    return variant
+
+
+# ─── Icons ──────────────────────────────────────────────────────────────
+
+# A name that says nothing about what the icon shows: icon-3, frame-1, or a CDN hash.
+PLACEHOLDER_ICON_NAME = re.compile(r'^(?:icon|frame|group|vector|svg|img|image)?[-_]?\d*$|^[0-9a-f]{12,}', re.I)
+
+
+def icon_issues(root):
+    """What keeps a kit's icons.json from being used by name, as plain lines; empty when nothing does.
+    An entry whose markup is not valid SVG breaks the page it is inlined into, and an entry named
+    icon-3 cannot be chosen for what it shows."""
+    path = Path(root) / 'icons.json'
+    if not path.is_file():
+        return []
+    try:
+        icons = json.loads(path.read_text())
+    except ValueError:
+        return ['icons.json is not valid JSON']
+    entries = icons if isinstance(icons, list) else [{'name': k, **v} for k, v in icons.items() if isinstance(v, dict)]
+    broken, unnamed = [], []
+    for entry in entries:
+        name = str(entry.get('name') or '')
+        try:
+            svg_root(f'<svg viewBox="{entry.get("viewBox", "0 0 24 24")}">{entry.get("inner", "")}</svg>')
+        except (ValueError, ET.ParseError):
+            broken.append(name or '?')
+        if PLACEHOLDER_ICON_NAME.search(name):
+            unnamed.append(name or '?')
+    issues = []
+    if broken:
+        issues.append('icons.json entries are not valid SVG and must be removed or re-lifted: ' + ', '.join(broken))
+    if unnamed:
+        issues.append('icons.json entries are not named for what they show (name each one, e.g. bar-chart, calendar): ' + ', '.join(unnamed))
+    return issues
+
+
 def validate_manifest(root, man, expected_domain=None, workspace=None):
+    kit_variant(man)
     if expected_domain and man.get('canonicalDomain') != expected_domain.lower().rstrip('.'):
         raise ValueError('brand domain identity mismatch')
     if workspace and man.get('workspaceOId') != workspace:
@@ -222,7 +276,7 @@ def validate_manifest(root, man, expected_domain=None, workspace=None):
         if "'" in font.get('family', ''):
             raise ValueError('font family must not contain CSS quotes')
     logo = render.get('logo') or {}
-    for name in [logo.get('onDark'), logo.get('onLight'), *((logo.get('lockup') or {}).get(k) for k in ('mark', 'markImg'))]:
+    for name in [logo.get('onDark'), logo.get('onLight'), logo.get('mark'), *((logo.get('lockup') or {}).get(k) for k in ('mark', 'markImg'))]:
         if name:
             p = asset_path(root, name)
             if p.suffix.lower() == '.svg':
@@ -240,14 +294,13 @@ def validate_manifest(root, man, expected_domain=None, workspace=None):
 
 
 if __name__ == '__main__':
-    import json
     import sys
     kit = Path(sys.argv[1]) if len(sys.argv) > 1 else None
     if kit is None or not (kit / 'manifest.json').exists():
         print('usage: kit_validation.py <kit-dir>  (prints what keeps the kit from branding a document)', file=sys.stderr)
         sys.exit(2)
-    found = surface_issues(json.loads((kit / 'manifest.json').read_text()).get('render') or {})
+    found = surface_issues(json.loads((kit / 'manifest.json').read_text()).get('render') or {}) + icon_issues(kit)
     for line in found:
         print('- ' + line)
-    print('ok: two surfaces and the logos a document needs' if not found else f'{len(found)} issue(s)')
+    print('ok: two surfaces, the logos a document needs and usable icons' if not found else f'{len(found)} issue(s)')
     sys.exit(1 if found else 0)

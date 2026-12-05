@@ -8,6 +8,7 @@ The document's design system (fonts, colors, header, footer, chrome) always wear
 
 The **target company's logo** (the prospect, account, or competitor) appears only in content, a masthead accent, a "prepared for" line, or a deal-context card, to personalize the asset. It never controls the design system. Fetch it with `get_external_brand_logo` / `get_external_brand_assets` and place it in content, not the chrome.
 
+- In a co-branded piece, follow the kit's `brand-kit.md` → **Co-branding** for the lockup and for where the target's accent color may appear (a label, a line in a diagram); with no such section, the target appears as its logo only.
 - Branding a document in the target's colors is the wrong default; a target-company kit for the design system is used only if the user explicitly asks (e.g. a co-branded piece).
 - Respect an explicit `--style <preset>` or brand override.
 
@@ -20,6 +21,7 @@ The **target company's logo** (the prospect, account, or competitor) appears onl
 2. **If a kit exists →** use it by default (it's the workspace company's own brand, no need to ask). Style the output with the kit instead of a generic preset:
    - inline the kit's `tokens.css` (`:root` + the embedded `@font-face`) **and** [`../get-brand-components/assets/kit_base.css`](../get-brand-components/assets/kit_base.css) into the output `<style>`;
    - follow the kit's `brand-kit.md` → **Signature moves**, and reuse the kit's real **logo**, `images/`, and `icons.json`;
+   - **read the kit's document sections when it has them**: `brand-kit.md` → **Composition** (what earns a card, what sits on the page), **Label color**, **Patterns** (outcome pairs, timelines, not-yet items), **Diagrams**, **Formats** (sizes for a slide, a spread or a long document at a stated canvas), **Motion**, **Co-branding** and **Icons**. They say how this brand builds the things a website never shows, and they win over a format guide's generic defaults; the format guide's legibility floors still hold (each format guide says how its floors and a kit's sizes combine). Pick icons from `icons.json` by name; when no named icon fits, leave the tile out rather than draw one. Use `render.logo.mark` where the full logo does not fit. A kit without these sections is used exactly as before;
    - **respect the kit's visual rules:** read `brand-kit.md` → **Guardrails** (+ `manifest.rules`) and, if present, `corrections.md`; these constrain visual design, including heading case (follow the kit; sentence case when it says nothing, and never force headings or product names to uppercase). The producing skill owns copy, messaging, and sourced proof points; the brand kit supplies styling only. When a kit states copy preferences (two-sentence or two-line headlines, a tagline pattern, a set voice), the [editorial rules](editorial-rules.md) and [information principles](information-principles.md) win: headlines stay one sentence in one run of text and claims keep their records;
    - for doc-shaped output you can compose directly with the renderer at `../get-brand-components/scripts/render_kit.py` (hero / split / logos / pricing / cta / footer blocks, see the `get-brand-components` skill for the token contract);
    - **before delivering**, run the deterministic adherence lint on the rendered HTML: `python3 ../get-brand-components/scripts/check_adherence.py --file <out.html> --kit-dir <resolved-capture-path>` — it flags off-palette colors, off-kit fonts, and hotlinked assets in seconds. Fix or justify every finding. (Older kits may lack guardrails or `corrections.md` — skip what's absent.)
@@ -28,6 +30,15 @@ The **target company's logo** (the prospect, account, or competitor) appears onl
    - **It returns `{ brandKit: null }`, the manifest is for another company, or the host has no Octave asset tools →** go to step 4.
 4. **If no kit exists anywhere →** offer to build one first: *"No brand kit for <Company> yet, want me to capture it (~1 min) so this is on-brand?"* → run `/octave:get-brand-components <domain>`, then proceed.
 5. **If the user declines →** generate with the default style preset (see [style-presets.md](style-presets.md)).
+
+### Variant kits (a light kit and a dark kit for one brand)
+
+A few brands keep two complete kits, one per mode; the manifest of the second carries `"variant": "light"` or `"dark"`. Most brands have one kit and this section does not apply.
+
+- **The default kit is the kit.** Use the kit the lookup above resolves, whatever kind of document is being made. Never choose a variant by document type.
+- **Use the other kit only when asked**, by the person ("the light version", "dark mode") or by the run's instructions. Resolve it the same way, cache first: `brand_cache.py canonical <domain> --workspace <id> --variant <light|dark>` prints its cache root. Then the workspace: pass `variant` to `brand_kit_get_default` when the tool accepts it; otherwise list the workspace's `brand-kit` assets and read each `manifest.json` for the matching `variant` and domain.
+- **None exists →** use the default kit and say so in one line. Do not build a variant unasked, and never produce one by inverting the default kit's colors: a variant's rules differ, not only its palette.
+- A variant is a full kit: its own `tokens.css`, guardrails and `--kit-dir` for the lint. Do not mix two kits' tokens in one document.
 
 > An explicit style/brand override wins; otherwise reuse the selected brand kit. Never ask whether to use a kit that exists, in the cache or in the workspace: asking is only for building one. See the `get-brand-components` skill for the kit format, token contract, and renderer.
 

@@ -25,8 +25,9 @@ Read first: the Logo, Hero imagery and Icons bullets of Step 2.5 in [the capture
 4. Build `EVIDENCE_DIR/logo-verify/kit/`: copy the chosen files there and write a minimal `manifest.json` whose `render.logo` names `onLight`, `onDark` and, when there is a separate mark, `lockup: {mark: "<file in the kit dir>", wordmark: "<Brand>"}`, and whose `render.tokens` carries placeholder values for `--brand-bg`, `--brand-ink`, `--brand-primary`, `--brand-font-heading` and `--brand-font-body` (the verifier validates the manifest before rendering; `lockup.mark` must be a file inside the kit dir, never a URL). Run `bash PLUGIN_ROOT/skills/get-brand-components/scripts/verify-logos.sh EVIDENCE_DIR/logo-verify/kit --out EVIDENCE_DIR/logo-verify/swatch.png` whenever `CAPABILITIES` says `playwright true`; otherwise pass a `.html` path and Read the files directly. Read the swatch: the onLight cell on white and the onDark cell on dark must each read this brand's name.
 5. No verified onDark lockup: follow the fallback ladder in the workflow (favicon or og:image, then a controlled recolor of the verified onLight). Never fill onDark from a logo wall.
 6. Hero imagery: from `heroImages`, decide whether the hero is a photo or video (then `heroVisual: image` with the poster, the grabbed `video-frame`, or the hero image, and the scrim the site lays over it) or expressible with tokens. Read the chosen file once. A `video-frame` that shows UI, labels, diagram text or a product screen is not a hero image: recommend `heroVisual: none` with the brand's glow instead, and say why.
-7. Icons: from `EVIDENCE_DIR/icons.json`, report the lifted set (count, names, stroke weight), or name one line-icon substitution with a flag when the site exposes too few.
-8. Write the full findings to `REPORT`, update your memory, and return the summary.
+7. Icons: draw the lifted set with `python3 PLUGIN_ROOT/skills/get-brand-components/scripts/icon_sheet.py EVIDENCE_DIR/icons.json --out EVIDENCE_DIR/logo-verify/icons.png` and Read the sheet (without a browser pass an `.html` path and say the sheet was not viewed). Then write `EVIDENCE_DIR/logo-verify/icons.json`, the set the kit will carry: each icon named for what it shows (`bar-chart`, `calendar`, `arrow-up-right`), its lifted name kept as `sourceName`, and entries listed as BROKEN, rating stars, social and third-party logos, spinners and decorative fragments left out. A consumer chooses an icon by name, so `icon-3` is an icon nobody uses. Report the named set, what you removed and why, and the stroke weight; when the site exposes too few icons, name one line-icon substitution with a flag.
+8. Mark: when the brand has a symbol that stands apart from its wordmark, choose its best file: an SVG mark in the header, the `apple-touch-icon`, the largest favicon, or a crop of the verified onLight logo, SVG or at least 128px on its short side. Read it and confirm it is this brand's symbol. A 32px favicon scaled up is not a mark: report `mark: none` instead.
+9. Write the full findings to `REPORT`, update your memory, and return the summary.
 
 ## Rules
 
@@ -43,14 +44,15 @@ onDark: file · source URL · region · ink luminance · verdict · fallback lad
 lockup: mark file (kit-relative) · wordmark text · wordmark weight · logo height in the nav from computed styles, or "none: the wordmark is part of the logo file"
 rejected candidates: file · reason (logo wall, foreign domain, other company, unreadable)
 hero imagery: heroVisual image|chips|masonry|none · file under images/ (poster | video-frame | hero-img) · scrim · why
-icons: lifted <n> (names) | substitution <set> (flag it) · stroke weight
+icons: named <n> (names) · removed <n> (why) · file EVIDENCE_DIR/logo-verify/icons.json | substitution <set> (flag it) · stroke weight · sheet viewed yes|no
+mark: file · source URL · pixel size or SVG · verdict | none: <why>
 swatch: <path>
 obstacles: fetches that failed, files that would not render, anything the author should know
 ```
 
 ## Summary to return (at most 15 lines)
 
-onLight and onDark files with verdicts; lockup yes or no; heroVisual decision and file; icon count or substitution; swatch path; obstacles in one line; `report: <REPORT path>`.
+onLight and onDark files with verdicts; lockup yes or no; mark file or none; heroVisual decision and file; named icon count or substitution; swatch path; obstacles in one line; `report: <REPORT path>`.
 
 ## Memory
 

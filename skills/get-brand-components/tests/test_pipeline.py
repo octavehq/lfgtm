@@ -192,9 +192,21 @@ class SvgLifting(unittest.TestCase):
         icons = prefetch.lift_icons(html)
         self.assertEqual(len(icons), 1)  # deduped
         self.assertEqual(icons[0]["viewBox"], "0 0 24 24")
-        self.assertEqual(icons[0]["name"], "Spark")
+        self.assertEqual(icons[0]["name"], "spark")
         self.assertIn("linearGradient", icons[0]["inner"])
         kit_validation.svg_root(f'<svg viewBox="{icons[0]["viewBox"]}">{icons[0]["inner"]}</svg>')  # renderer accepts it
+
+    def test_a_long_icon_is_kept_whole_and_a_hashed_file_name_is_cleaned(self):
+        # 3,000 to 6,000 characters of path data: cut at 3,000 it would end mid-attribute and break the page it is inlined into
+        path = '<path d="' + " ".join(f"M{i} {i}h1v1h-1z" for i in range(280)) + '"/>'
+        icon_file = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">{path}</svg>'
+        self.assertTrue(3000 < len(icon_file) < 6000)
+        html = '<html><body><img width="24" height="24" src="/cdn/6ac41e675fc8c78f5588312c_Frame-Brain.svg"></body></html>'
+        prefetch.http_get = lambda url, max_bytes=None: icon_file
+        icons = prefetch.lift_icons(html, "https://www.acme.com/", NOOP_LOG)
+        self.assertEqual([i["name"] for i in icons], ["frame-brain"])
+        self.assertTrue(icons[0]["inner"].endswith("/>"))
+        kit_validation.svg_root(f'<svg viewBox="{icons[0]["viewBox"]}">{icons[0]["inner"]}</svg>')
 
     def test_lift_logos_writes_a_valid_standalone_svg(self):
         html = f'<html><body><header class="site-header"><a href="/">{INLINE_LOGO}</a><nav><a href="/pricing">Pricing</a></nav></header></body></html>'
@@ -221,7 +233,7 @@ class SvgLifting(unittest.TestCase):
             fetched.append(url); self.assertEqual(max_bytes, prefetch.MAX_ICON_BYTES); return icon_file
         prefetch.http_get = fake_get
         icons = prefetch.lift_icons(html, "https://www.acme.com/", NOOP_LOG)
-        self.assertEqual([(i["name"], i["source"]) for i in icons], [("Spark", "inline"), ("arrow-down", "img")])
+        self.assertEqual([(i["name"], i["source"]) for i in icons], [("spark", "inline"), ("arrow-down", "img")])
         self.assertEqual(icons[1]["viewBox"], "0 0 58 58")
         self.assertEqual(fetched, ["https://www.acme.com/icons/arrow-down.svg"])  # deduped, the 1200px artwork skipped
         kit_validation.svg_root(f'<svg viewBox="{icons[1]["viewBox"]}">{icons[1]["inner"]}</svg>')

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate and promote immutable brand captures through an atomic pointer.
 
-  brand_cache.py canonical  <url-or-domain> [--workspace <id>]           # canonical domain (no www.) and the cache root
+  brand_cache.py canonical  <url-or-domain> [--workspace <id>] [--variant light|dark]  # canonical domain (no www.) and the cache root
   brand_cache.py checksums  <staging>                                    # write assetChecksums into manifest.json
   brand_cache.py promote    <staging> --domain <d> --workspace <w> [--base <dir>] [--status draft|ready] [--write-checksums]
   brand_cache.py mark-ready <cache-root> [--score 36/40]                 # after the fidelity gate passed
@@ -11,6 +11,11 @@ The pointer (<cache-root>/current.json) carries a status. `promote` writes `draf
 mechanical checks but not yet the fidelity gate. `mark-ready` flips it once an independent judge has
 scored the rendered gallery. Consumers resolve ready kits only; the capture tooling passes
 allow_draft=True. Pointers written before statuses existed count as ready.
+
+A brand's kit lives at <base>/<workspace>/<domain>. A kit whose manifest declares `variant` (a second,
+complete kit for the other mode) lives beside it at <base>/<workspace>/<domain>/variants/<variant>, with
+its own pointer; `promote` reads the variant from the manifest, so the brand's own kit is never replaced
+by its variant. `status` lists the variants a cache root holds.
 """
 import argparse
 import hashlib
@@ -24,7 +29,7 @@ import tempfile
 import time
 from urllib.parse import urlsplit
 import uuid
-from kit_validation import validate_manifest, asset_path, surface_issues
+from kit_validation import validate_manifest, asset_path, surface_issues, icon_issues, kit_variant, VARIANTS
 
 STATUSES = ('draft', 'ready')
 
@@ -38,9 +43,25 @@ def canonical_domain(value):
     return host
 
 
-def cache_root(base,domain,workspace):
+def cache_root(base,domain,workspace,variant=None):
+    """The cache root of a brand's kit, or of its variant kit when `variant` is given.
+    cache_root(b,'acme.com','ws1') -> b/ws1/acme.com; cache_root(b,'acme.com','ws1','light') -> b/ws1/acme.com/variants/light"""
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,127}',workspace):raise ValueError('verified workspace ID required')
-    return Path(base)/workspace/canonical_domain(domain)
+    root=Path(base)/workspace/canonical_domain(domain)
+    if variant is None:return root
+    if variant not in VARIANTS:raise ValueError(f'variant must be one of {VARIANTS}')
+    return root/'variants'/variant
+
+
+def variants(root):
+    """The variant kits a brand's cache root holds, by name, each with its pointer status."""
+    found={}
+    for name in VARIANTS:
+        sub=Path(root)/'variants'/name
+        if sub.is_dir() and not sub.is_symlink():
+            state=status(sub,with_variants=False)
+            if state['status']!='missing':found[name]=state['status']
+    return found
 
 
 def read_pointer(root):
@@ -116,14 +137,14 @@ def promote(staging,base,domain,workspace,status='draft',write_checksums_first=F
     validate_manifest(staging,manifest,domain,workspace)
     # What keeps this kit from branding a document (one surface, a missing mark): recorded on the pointer and
     # reported, never a reason to refuse the capture. A one-colour kit still loads; its documents are one colour.
-    issues=surface_issues(manifest.get('render') or {})
+    issues=surface_issues(manifest.get('render') or {})+icon_issues(staging)
     for name in ('tokens.css','brand-kit.md','components.html'):asset_path(staging,name)
     checks=manifest.get('assetChecksums') or {}
     for rel,p in capture_files(staging):
         if checks.get(rel)!=hashlib.sha256(p.read_bytes()).hexdigest():
             raise ValueError(f'uncatalogued or changed capture file: {rel} (run `brand_cache.py checksums {staging}`)')
     base=Path(base).absolute()
-    target=cache_root(base,domain,workspace)
+    target=cache_root(base,domain,workspace,kit_variant(manifest))
     for p in (target,*target.parents):
         if p==base.parent:break
         if p.is_symlink():raise ValueError('symlink cache root')
@@ -160,16 +181,17 @@ def mark_ready(root,score=None):
     return pointer
 
 
-def status(root):
+def status(root,with_variants=True):
     root=Path(root)
+    extra={'variants':variants(root)} if with_variants else {}
     pointer=read_pointer(root)
     if not pointer:
-        return {'root':str(root),'status':'ready' if (root/'manifest.json').is_file() else 'missing','capture':None}
+        return {'root':str(root),'status':'ready' if (root/'manifest.json').is_file() else 'missing','capture':None,**extra}
     if capture_dir(root,pointer) is None:  # the folder went away: treat the cache as empty, say what the pointer named
-        return {'root':str(root),'status':'missing','capture':None,'stale':pointer['capture']}
+        return {'root':str(root),'status':'missing','capture':None,'stale':pointer['capture'],**extra}
     return {'root':str(root),'status':pointer['status'],'capture':pointer['capture'],
             'promotedAt':pointer.get('promotedAt'),'readyAt':pointer.get('readyAt'),'fidelityScore':pointer.get('fidelityScore'),
-            'documentIssues':pointer.get('documentIssues',[])}
+            'documentIssues':pointer.get('documentIssues',[]),**extra}
 
 
 def main(argv=None):
@@ -180,6 +202,7 @@ def main(argv=None):
     sub=ap.add_subparsers(dest='cmd',required=True)
     k=sub.add_parser('canonical',help='print the canonical brand domain for a URL or hostname (lowercase, no www.)');k.add_argument('target')
     k.add_argument('--base',type=Path,default=Path.home()/'.octave/brands');k.add_argument('--workspace',help='also print the cache root for this workspace')
+    k.add_argument('--variant',choices=VARIANTS,help="print the cache root of the brand's variant kit instead of its own")
     c=sub.add_parser('checksums',help='write assetChecksums into the staging manifest');c.add_argument('staging',type=Path)
     p=sub.add_parser('promote',help='validate a staging capture and point the cache at it (status draft)');p.add_argument('staging',type=Path)
     p.add_argument('--base',type=Path,default=Path.home()/'.octave/brands')
@@ -190,11 +213,11 @@ def main(argv=None):
     args=ap.parse_args(argv)
     if args.cmd=='canonical':
         domain=canonical_domain(args.target)
-        print(json.dumps({'domain':domain,'cacheRoot':str(cache_root(args.base,domain,args.workspace)) if args.workspace else None}))
+        print(json.dumps({'domain':domain,'cacheRoot':str(cache_root(args.base,domain,args.workspace,args.variant)) if args.workspace else None}))
     elif args.cmd=='checksums':print(f'{len(write_checksums(args.staging))} files catalogued in {args.staging/"manifest.json"}')
     elif args.cmd=='promote':
         target=promote(args.staging,args.base,args.domain,args.workspace,args.status,args.write_checksums)
-        for issue in status(target).get('documentIssues',[]):print(f'WARNING: this kit cannot fully brand a document: {issue}',file=sys.stderr)
+        for issue in status(target,with_variants=False).get('documentIssues',[]):print(f'WARNING: this kit cannot fully brand a document: {issue}',file=sys.stderr)
         print(target);print(f'status: {args.status}'+(' (run the fidelity gate, then `brand_cache.py mark-ready` to publish for consumers)' if args.status=='draft' else ''))
     elif args.cmd=='mark-ready':print(json.dumps(mark_ready(args.root,args.score)))
     elif args.cmd=='status':print(json.dumps(status(args.root)))
