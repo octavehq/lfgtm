@@ -110,7 +110,8 @@ The **exact values live in the stylesheet bundles and the rendered page**, and t
   - **Record provenance.** Store the source URL of each variant in the manifest (`logo.onLightSource`, `logo.onDarkSource`). If a source path or its container class/id contains `customers|partners|trusted|clients|logos`, or points at a different domain than the brand's, treat the asset as suspect and re-source.
   - **Fallback ladder for onDark:** verified footer/nav white lockup → `favicon` / `og:image` (authoritative brand marks) → **controlled recolor of the VERIFIED onLight** as a last resort. A recolor (`filter:brightness(0) invert(1)`) flattens a colored mark, so avoid it when a real inverse lockup exists — but a recolor of the *correct* logo always beats shipping the *wrong* company's logo. Never fill the onDark slot from the logo wall.
 - **Hero imagery** — `heroImages` lists the video poster (or, for a poster-less video, a frame grabbed with ffmpeg as `kind: video-frame`), the opening section's large image and `og:image`, saved under `evidence/images/` (the video file itself is recorded by URL only). A brand whose hero is a photo or a video cannot be expressed with tokens: copy the poster or hero frame into `<staging-kit>/images/`, set `manifest.render.heroVisual: "image"` and `heroImage: "images/<file>"`, and give `--brand-hero-scrim` the gradient or tint the site lays over it for legibility. The renderer inlines the file behind the hero copy. Reach for a bespoke `hero.html` only when the *composition* (not the imagery) cannot be expressed.
-- **Icons** — `evidence/icons.json` holds the page's own icons, inline `<svg>` elements and `<img src="*.svg">` files alike (name, viewBox, inner markup, `source`, deduped); copy it to `<staging-kit>/icons.json` and reuse them verbatim in cards/tiles. Do **not** substitute generic icons. If the site exposes too few icons to lift, pick ONE line-icon set whose stroke weight matches the brand's (`--brand-icon-stroke`) and **flag the substitution** in `brand-kit.md` (*"icons: <set name> — substitution, swap when the brand's own set is available"*). A flagged single-set substitution is fine; a silent mix of lifted + lookalike icons is not.
+- **Icons** — `evidence/icons.json` holds the page's own icons, inline `<svg>` elements and `<img src="*.svg">` files alike (name, viewBox, the inner markup whole, `source`, deduped). The names are whatever the page gave, an aria-label or a file name, and are often `icon-3`. A consumer picks an icon by its name, so a set it cannot read by name is a set it will not use. Before the kit takes the set, draw it (`icon_sheet.py <evidence>/icons.json --out <dir>/icons.png`), read the sheet, and write the cleaned set: every icon named for what it shows (`bar-chart`, `calendar`, `arrow-up-right`, with the lifted name kept in `sourceName`), and broken entries, rating stars, social and third-party logos, spinners and decorative fragments removed. That cleaned file is `<staging-kit>/icons.json`; reuse its icons verbatim in cards and tiles. `kit_validation.py <kit-dir>` reports entries that are not valid SVG or still carry a placeholder name, and `promote` records them on the pointer. Do **not** substitute generic icons. If the site exposes too few icons to lift, pick ONE line-icon set whose stroke weight matches the brand's (`--brand-icon-stroke`) and **flag the substitution** in `brand-kit.md` (*"icons: <set name> — substitution, swap when the brand's own set is available"*). A flagged single-set substitution is fine; a silent mix of lifted + lookalike icons is not.
+- **Mark** — when the brand has a symbol that stands apart from its wordmark (the glyph beside the name, the app icon, the favicon), keep it as its own file, SVG or at least 128px on its short side, and name it in `render.logo.mark` (and in `lockup.mark` when the logo is a mark plus a typed wordmark). Documents use it where the full logo does not fit: the hub of a diagram, a slide corner, an avatar. Sources in order: an SVG mark in the header, the `apple-touch-icon`, the largest favicon, a crop of the verified onLight logo. A 32px favicon scaled up is not a mark; with nothing better, leave `logo.mark` out.
 
 #### Step 3: Derive the design system
 
@@ -264,10 +265,37 @@ The reusable core. A single `:root` block plus a web-font `@import`/comment. Use
   --brand-icon-stroke: <e.g. 1.5>;
   /* signature gradients captured as named tokens */
   --brand-gradient-1: <linear/radial gradient>; --brand-gradient-2: <…>;
+
+  /* ---- documents (optional: write only what the evidence shows; consumers fall back to the tokens above) ---- */
+  /* display type for covers and big figures, when it differs from headings; hosted decks and magazines read these */
+  --brand-weight-display: <weight of the largest type>;
+  --brand-font-numeral: <face for big figures, only when the brand sets them in a different face>;
+  /* what a dark field carries in a hosted deck or magazine: grid | dots | plain. A brand with no glow and no texture says plain. */
+  --brand-motif: <grid | dots | plain>;
+  /* the small type steps between h3 and the label */
+  --brand-title: <card title px>; --brand-support: <supporting line px>; --brand-stat: <stat numeral px>;
+  /* chips: a fill that reads inside a card can vanish on the page, so the page gets its own */
+  --brand-chip-bg: <fill inside a card>; --brand-chip-bg-on-page: <fill on --brand-bg>; --brand-chip-ink: <hex>;
+  /* diagram lines */
+  --brand-line-flow: <the main flow>; --brand-line-loop: <feedback, drawn dashed>; --brand-line-out: <out of scope>; --brand-line-width: <px>;
+  /* a pair of outcomes: the good one, and the other */
+  --brand-outcome-good-bg: <hex>; --brand-outcome-good-ink: <hex>; --brand-outcome-other-ink: <hex>;
+  /* categorical pairs for tags, chart series and graph nodes: one fill and one ink each, as many as the brand shows,
+     named by hue (--brand-tag-amber-bg) or numbered (--brand-tag-1-bg) */
+  --brand-tag-<name>-bg: <hex>; --brand-tag-<name>-ink: <hex>;
+  /* a slide, at the canvas the sizes were read at or derived for (state the canvas in brand-kit.md → Formats) */
+  --brand-slide-w: <px>; --brand-slide-h: <px>; --brand-slide-pad-x: <px>; --brand-slide-pad-top: <px>; --brand-slide-radius: <px>;
+  --brand-slide-h1: <headline px>; --brand-slide-cover-h1: <cover headline px>; --brand-slide-logo-h: <px>; --brand-slide-footer: <px>;
+  /* the entrance, for documents that build */
+  --brand-ease-enter: <cubic-bezier>; --brand-duration-enter: <s>; --brand-rise: <px a part travels as it appears>;
 }
 ```
 
+**The documents block is for what a website rarely shows.** A homepage is a hero, sections, pricing and a footer; a deck, a proposal or a report is headlines, diagrams, timelines, states and labels. Fill the block from the best evidence there is: the brand's own decks and documents when they were supplied ([variant kits](variant-kits.md) describes capturing from them), else what the site's product pages, diagrams and blog show. From a website alone, slide sizes are derived, not observed: headline `--brand-h2`, card title `--brand-h3`, body `--brand-body` on a 1280 × 720 canvas, and brand-kit.md says so. A token with no evidence is left out; a consumer then falls back to the base tokens, which is better than a guess that reads as a rule.
+
 **Light/dark theme pairing.** If the brand ships *both* a light and dark theme (common — Grafana, many dev tools), capture both. Put the default mode in `tokens` and the opposite-mode overrides in `manifest.render.tokensDark` (or `tokensLight`) — only the tokens that differ. The renderer's `--theme light|dark` merges them, so one kit renders either mode. (A brand that is inherently single-mode — e.g. all-dark — just uses `tokens`.) Pick the default from evidence, not taste: `computed.<home>.darkMode` is non-null only when the site honours both schemes. Then `tokens` holds the scheme the homepage served at first paint (the `computed.<home>.body` block: dark if its background is dark, otherwise light), the opposite scheme goes into `tokensDark` or `tokensLight` from the `darkMode` block, and `defaultTheme` is written explicitly. When `darkMode` is null the site is single-mode and `tokens` alone is correct.
+
+**A theme pair is not a variant kit.** `tokensDark` / `tokensLight` suit a brand whose two modes are the same design with the colors swapped. When the other mode changes the rules (where glow is allowed, what the primary button is, which surfaces a document alternates), or when it exists only in the brand's documents and not on its site, it is a second, complete kit that declares `"variant": "light"` or `"dark"` in its manifest. Most brands have one kit and no variant. See [variant kits](variant-kits.md).
 
 `kit_base.css` consumes the new scales where they change output: elevation (`shadow-sm/md/xl`), motion (button/card transitions + `prefers-reduced-motion`), icon stroke, and **responsive breakpoints** (grids stack and gutters shrink ≤720px). The ramp / spacing / semantic / gradient tokens are captured as kit metadata and used by components/exports that need them. All are additive with fallbacks, so kits missing them still render.
 
@@ -298,6 +326,8 @@ Machine-readable summary so other skills can discover and load the kit programma
   "company": "<Company Name>",
   "domain": "<domain>",
   "generated": "<YYYY-MM-DD>",
+  "variant": "<light | dark, only on a brand's second kit; omit otherwise>",
+  "derivedFrom": {"kit": "<the kit a variant took its fonts, logos and icons from>", "design": "<the documents its design was read from>"},
   "pages": ["/", "/product", "/pricing", "..."],
   "fonts": { "heading": "<name>", "body": "<name>", "link": "<webfont url or null>",
              "status": { "heading": "embedded|webfont|fallback", "body": "..." } },
@@ -346,6 +376,40 @@ non-obvious usage rule, say it here in one clause — e.g. "accent button: at mo
 ## Page anatomy
 <the homepage's section order (matches manifest.sectionOrder) + one line on rhythm —
 e.g. "dark hero → logo strip → 3 alternating feature splits → quote → CTA band">
+
+## Composition
+<how the brand lays a view out, as rules a generator can follow: what earns a card and what sits directly on the page
+(a view with every region boxed is the commonest generated tell), whether cards nest, how many dark or accent objects
+a view carries, and the gaps between header, headline, body and cards. Write only what the evidence shows.>
+
+## Label color
+<when the brand uses small labels: which color a label takes by its job (a group title, a data caption, a label
+inside a state, a label on a dark surface). One rule per job; two rules that disagree are worse than none.>
+
+## Patterns
+<the recurring non-website constructions the evidence shows, each as a recipe with its tokens: an outcome pair
+(yes / no), a timeline, a "not yet" or out-of-scope item, chips on the page and in a card, the one highlighted
+result. Leave out a pattern the brand does not show.>
+
+## Diagrams
+<line weights and what each line color means, how a line ends (dot or arrowhead), how the brand's own product is
+drawn (a hub, a bar, the mark), how third-party systems appear.>
+
+## Formats
+<sizes for the documents this kit will brand, per format, at a stated canvas: a slide (canvas, padding, header and
+lockup, headline, card title, body, labels, footer), a magazine spread or a long document when the brand shows one.
+Say for each whether it was read from the brand's own documents or derived from the web scale. Sizes are for the
+stated canvas; a consumer scales all of them together for another one.>
+
+## Motion
+<the entrance the brand uses, if any: what moves, how far, how long, in what order; what never moves.>
+
+## Co-branding
+<how a partner or prospect appears beside the brand: the lockup (order, divider, gap), and where the partner's
+color may appear. Design tokens never change for a partner.>
+
+## Icons
+<the set in icons.json by name, its grid and stroke, and whether it was lifted or is a flagged substitution.>
 
 ## Signature moves
 <2–4 things that make output unmistakably this brand — e.g. "highlight one key word per heading in --brand-accent", "dark hero + dark footer bands", "icon tiles in a tinted rounded square">

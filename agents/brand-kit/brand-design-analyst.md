@@ -29,6 +29,7 @@ Read first: Step 2.5 and Step 3 of [the capture workflow](../../skills/get-brand
 ## Rules
 
 - Read-only otherwise: nothing under `EVIDENCE_DIR` changes. Bash is for `python3 -c` or `jq` slices of the evidence and for writing the report. This is a behavioral boundary (the host cannot restrict Bash to paths), so you hold it yourself.
+- Section 11 is observation only. A website seldom shows a timeline or an outcome pair; do not derive one from the palette. Slide sizes are never observed on a site: the author derives them and says so.
 - Report what the site does, including "flat", "no eyebrow", "no arrow". A device the site does not use is a finding to exclude, not a gap to fill.
 - Every value carries `source:` (an `evidence.json` key path, a computed element, or a screenshot file). A value without a source is marked `inferred`.
 
@@ -46,6 +47,7 @@ BRAND DESIGN FINDINGS — <domain>
 8. Proposed tokens and render.gallery knobs (eyebrow, eyebrowStyle, emphasis, arrow, statsStyle, cardStyle, surfaces, secondaryCta) that differ from renderer defaults, one line each with the evidence
 9. Confidence and gaps: what could not be measured and why
 10. Obstacles: environment quirks, files that failed to parse, anything the author should know
+11. Documents: what the evidence shows of how the brand composes beyond its page sections, each line with a source or `not observed`: what is carded and what sits directly on the page; label color by job (group title, data caption, on dark); recurring patterns (an outcome pair, a timeline, a not-yet item, chips on the page and in a card); diagram lines (weights, what each color means, dot or arrowhead ends); categorical colors used for tags or chart series, as fill and ink pairs; the entrance motion; the weight of the largest display type and whether dark surfaces carry a grid, dots or nothing (`--brand-motif`). Product pages, diagrams and the blog are where a site shows these. `not observed` is a valid answer for every line and the author then leaves the token out
 ```
 
 ## Summary to return (at most 15 lines)

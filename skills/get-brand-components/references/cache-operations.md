@@ -17,6 +17,11 @@ downstream rendering; a name match alone is not identity.
   skills, the asset-store fallback) resolve `ready` kits only; the capture
   tooling opens drafts. `brand_cache.py status <cache-root>` prints the pointer. Failed
   validation retains the current kit.
+- **Variants:** a kit whose manifest declares `variant` is cached beside the brand's
+  kit at `<cache-root>/variants/<variant>` with its own pointer; `promote` reads the
+  variant from the manifest, so it never replaces the brand's kit, and `status`
+  lists the variants a root holds. Consumers use the brand's kit unless a variant
+  was asked for. Read [variant kits](variant-kits.md).
 - **List:** show current captures in the verified workspace with company/domain,
   capture date and readiness. Do not scan other workspace contents to fill gaps.
 - **Show:** resolve the exact selected capture and end with the closing in SKILL.md

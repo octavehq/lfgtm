@@ -859,7 +859,16 @@ def icon_entry(raw, name, seen):
     key = hashlib.sha1(inner.encode()).hexdigest()[:8]
     if key in seen: return None
     seen.add(key)
-    return {"name": name[:40], "viewBox": vb, "inner": inner[:3000]}
+    # The markup is kept whole (the 6000-character cap above already bounds it): a path cut mid-way is not SVG.
+    return {"name": icon_name(name), "viewBox": vb, "inner": inner}
+
+
+def icon_name(raw):
+    """A readable icon name from an aria-label, a title or a file name: a CDN's hash prefix and separators go.
+    icon_name("6ac41e67e23b44fe99b4822e_r9-icon-clock") -> "r9-icon-clock"; icon_name("Open menu") -> "open-menu"."""
+    name = re.sub(r"^[0-9a-f]{12,}[_-]+", "", str(raw or "").strip(), flags=re.I)
+    name = re.sub(r"[^A-Za-z0-9]+", "-", name).strip("-").lower()
+    return name[:40] or "icon"
 
 
 def lift_icons(html, page_url=None, log=None):

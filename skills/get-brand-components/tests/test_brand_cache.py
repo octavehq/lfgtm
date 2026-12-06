@@ -68,6 +68,45 @@ class CacheLifecycle(unittest.TestCase):
             cache.write_checksums(good)
             self.assertEqual(cache.status(cache.promote(good, pathlib.Path(d) / "other", "acme.com", "ws1"))["documentIssues"], [])
 
+    def test_a_variant_kit_is_cached_beside_the_brand_kit_and_never_replaces_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = pathlib.Path(d) / "brands"
+            own = staging_kit(pathlib.Path(d) / "own")
+            cache.write_checksums(own)
+            root = cache.promote(own, base, "acme.com", "ws1", status="ready")
+            before = cache.status(root)["capture"]
+            light = staging_kit(pathlib.Path(d) / "light")
+            man = json.loads((light / "manifest.json").read_text())
+            man["variant"] = "light"
+            (light / "manifest.json").write_text(json.dumps(man))
+            cache.write_checksums(light)
+            target = cache.promote(light, base, "acme.com", "ws1", status="ready")
+            self.assertEqual(target, root / "variants" / "light")
+            self.assertEqual(target, cache.cache_root(base.absolute(), "acme.com", "ws1", "light"))
+            self.assertEqual(cache.resolve(target, "acme.com", "ws1")[1]["variant"], "light")
+            state = cache.status(root)
+            self.assertEqual((state["capture"], state["variants"]), (before, {"light": "ready"}))
+            # a value outside light and dark is refused before anything is written
+            man["variant"] = "sepia"
+            (light / "manifest.json").write_text(json.dumps(man))
+            cache.write_checksums(light)
+            with self.assertRaises(ValueError):
+                cache.promote(light, base, "acme.com", "ws1")
+
+    def test_icons_that_cannot_be_used_by_name_are_recorded_on_the_pointer(self):
+        with tempfile.TemporaryDirectory() as d:
+            staging = staging_kit(pathlib.Path(d) / "staging")
+            (staging / "icons.json").write_text(json.dumps([
+                {"name": "bar-chart", "viewBox": "0 0 24 24", "inner": '<path d="M3 21V9"/>'},
+                {"name": "icon-3", "viewBox": "0 0 24 24", "inner": '<path d="M3 3h18"/>'},
+                {"name": "brain", "viewBox": "0 0 24 24", "inner": '<path d="M12 2c3 0 5 2 5 5" stroke-linec'},
+            ]))
+            cache.write_checksums(staging)
+            issues = cache.status(cache.promote(staging, pathlib.Path(d) / "brands", "acme.com", "ws1"))["documentIssues"]
+            self.assertEqual(len(issues), 2)
+            self.assertIn("not valid SVG", issues[0]); self.assertTrue(issues[0].endswith("brain"))
+            self.assertIn("not named for what they show", issues[1]); self.assertTrue(issues[1].endswith("icon-3"))
+
     def test_checksums_then_promote_as_draft_then_mark_ready(self):
         with tempfile.TemporaryDirectory() as d:
             staging = staging_kit(pathlib.Path(d) / "staging")

@@ -64,6 +64,8 @@ These principles supplement the universal visual rules in `presentation-principl
     **Bad:** `<span class="label">Biggest opportunity</span>` above "Almost nobody is using the intelligence layer yet"
     **Good:** "Biggest areas of opportunity" as the headline. The label was carrying the message; make the headline carry it instead.
 
+**When the brand kit has its own slide sizes.** A kit whose `brand-kit.md` has a **Formats** section gives slide sizes at a stated canvas (often 1280 × 720). Scale every one of them by the same factor to this guide's canvas (× 1.5 from 1280 to 1920) and use the kit's proportions, margins and components. The minimums in rule 25 remain a floor: where a scaled size falls under its minimum, raise it to the minimum and keep the kit's ratio between sizes as closely as the floor allows. The three-size guidance counts a kit's label size as a label, not as a fourth text size. Rule 24 has one exception: a kit that names small labels as one of its components keeps them, as group titles and data captions the kit describes, never as slogans above a headline.
+
 25. **Type scale for projection distance.** Headlines, body text, and bullets must be sized for readability when projected or in a video call thumbnail. This means starting significantly larger than web defaults. Minimum sizes on the 1920×1080 canvas:
 
     | Element | Minimum | Recommended |
