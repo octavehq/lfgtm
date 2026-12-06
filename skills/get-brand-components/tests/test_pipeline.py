@@ -178,6 +178,27 @@ ICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
         '<path d="M12 2v6m0 8v6m-7-10h6m8 0h-6" stroke="url(#ig)"/></svg>')
 
 
+class DocumentReadiness(unittest.TestCase):
+    """What kit_validation asks of a kit beyond its web tokens, so decks and one-pagers come out right."""
+
+    def test_reports_what_a_document_needs_and_passes_a_kit_that_has_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            kit = pathlib.Path(d)
+            tokens = {"--brand-bg": "#ffffff", "--brand-primary": "#0055ff", "--brand-muted": "#767676"}
+            (kit / "brand-kit.md").write_text("# Acme\n\n## Icons\nNone lifted.\n")
+            issues = kit_validation.document_issues(kit, {"tokens": tokens})
+            self.assertEqual(len(issues), 3)
+            self.assertTrue(issues[0].startswith("--brand-weight-display is missing"))
+            self.assertTrue(issues[1].endswith("## Formats"))
+            # 4.54:1 on the bare white page: passes there, fails on a surface tinted toward the accent
+            self.assertTrue(issues[2].startswith("--brand-muted reads at 3.65:1 on a surface tinted 14 percent toward the accent (needs 4.5:1): darken it"))
+            (kit / "brand-kit.md").write_text("# Acme\n\n## Formats\nDerived.\n\n## Icons\nNone lifted.\n")
+            ready = {**tokens, "--brand-weight-display": "500", "--brand-muted": "#5a5a5a"}
+            self.assertEqual(kit_validation.document_issues(kit, {"tokens": ready}), [])
+            # a translucent muted cannot be measured against a tint: it is left to the rendered pre-gate
+            self.assertEqual(kit_validation.document_issues(kit, {"tokens": {**ready, "--brand-muted": "rgba(223,223,244,.7)"}}), [])
+
+
 class SvgLifting(unittest.TestCase):
     """html.parser lowercases attribute and tag names; the lifted SVG must keep the original source text."""
 

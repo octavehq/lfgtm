@@ -1208,7 +1208,7 @@
       ]
     },
     "get-brand-components": {
-      "version": "1.7.0",
+      "version": "1.7.1",
       "title": "Capture a brand kit",
       "kind": "job",
       "about": [
@@ -1225,6 +1225,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.7.1",
+          "date": "2026-12-06",
+          "notes": "The author writes the document side of a kit as part of every build (a headless capture skipped it), and kit_validation now checks it: the display weight hosted decks read, the Formats and Icons sections, and that muted text keeps 4.5:1 on a surface tinted toward the accent, not only on the bare page.",
+          "review": false
+        },
         {
           "version": "1.7.0",
           "date": "2026-12-05",
