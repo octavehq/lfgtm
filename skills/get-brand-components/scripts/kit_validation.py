@@ -243,6 +243,52 @@ def icon_issues(root):
     return issues
 
 
+# ─── Documents ──────────────────────────────────────────────────────────
+
+# Text set in --brand-muted must reach this on the page and on a tinted surface over it.
+MUTED_RATIO = 4.5
+# Documents lay tints and cards over the page: the accent mixed in at this share is the strongest of them.
+TINT_SHARE = 0.14
+# The sections of brand-kit.md every kit carries for documents, whatever its site showed.
+DOCUMENT_SECTIONS = ('Formats', 'Icons')
+
+
+def mix(a, b, share):
+    """Color `a` laid over `b` at `share` (0 to 1), as (r, g, b)."""
+    return tuple(round(x * share + y * (1 - share)) for x, y in zip(a, b))
+
+
+def plain_hex(value):
+    """A token value that is exactly one hex color, as (r, g, b); None for rgba(), a gradient or a var()."""
+    return first_hex(value) if re.fullmatch(r'\s*#(?:[0-9a-f]{6}|[0-9a-f]{3})\s*', str(value or ''), re.I) else None
+
+
+def document_issues(root, render):
+    """What keeps a kit from branding a deck, a magazine or a long document well, as plain lines; empty when nothing does.
+    A hosted deck reads --brand-weight-display; a document needs the Formats and Icons sections; and muted
+    text that only just passes on the bare page fails on the tints a document lays over it, which a run
+    cannot fix by rewriting copy."""
+    tokens = render.get('tokens') or {}
+    issues = []
+    if '--brand-weight-display' not in tokens:
+        issues.append('--brand-weight-display is missing: the weight of the largest type, which hosted decks and magazines read (the h1 weight when nothing larger is set)')
+    spec = Path(root) / 'brand-kit.md'
+    if spec.is_file():
+        headings = set(re.findall(r'^##\s+(.+?)\s*$', spec.read_text(), re.M))
+        missing = [name for name in DOCUMENT_SECTIONS if name not in headings]
+        if missing:
+            issues.append('brand-kit.md lacks the document sections every kit carries: ' + ', '.join('## ' + name for name in missing))
+    bg, muted = plain_hex(tokens.get('--brand-bg')), plain_hex(tokens.get('--brand-muted'))
+    accent = plain_hex(tokens.get('--brand-accent')) or plain_hex(tokens.get('--brand-primary'))
+    if bg and muted and accent:
+        tinted = mix(accent, bg, TINT_SHARE)
+        worst = min(contrast(muted, bg), contrast(muted, tinted))
+        if worst < MUTED_RATIO:
+            direction = 'darken' if luminance(bg) >= DARK_LUMINANCE else 'lighten'
+            issues.append(f'--brand-muted reads at {worst:.2f}:1 on a surface tinted {round(TINT_SHARE * 100)} percent toward the accent (needs {MUTED_RATIO}:1): {direction} it until it passes there, not only on --brand-bg')
+    return issues
+
+
 def validate_manifest(root, man, expected_domain=None, workspace=None):
     kit_variant(man)
     if expected_domain and man.get('canonicalDomain') != expected_domain.lower().rstrip('.'):
@@ -299,8 +345,9 @@ if __name__ == '__main__':
     if kit is None or not (kit / 'manifest.json').exists():
         print('usage: kit_validation.py <kit-dir>  (prints what keeps the kit from branding a document)', file=sys.stderr)
         sys.exit(2)
-    found = surface_issues(json.loads((kit / 'manifest.json').read_text()).get('render') or {}) + icon_issues(kit)
+    render_block = json.loads((kit / 'manifest.json').read_text()).get('render') or {}
+    found = surface_issues(render_block) + document_issues(kit, render_block) + icon_issues(kit)
     for line in found:
         print('- ' + line)
-    print('ok: two surfaces, the logos a document needs and usable icons' if not found else f'{len(found)} issue(s)')
+    print('ok: two surfaces, the logos and tokens a document needs, and usable icons' if not found else f'{len(found)} issue(s)')
     sys.exit(1 if found else 0)
