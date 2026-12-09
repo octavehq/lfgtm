@@ -85,14 +85,14 @@ Per-persona positioning as an **interactive tabbed selector**, pulled live from 
 
 ### 4. Who we compete with
 
-A **tabbed competitor deep-dive**. One tab per major competitor (feature the direct competitors and the ones that come up most; cap ~5 to 6). Pull from `list_entities({entityType: competitor})` + `get_entity` per competitor, and `list_findings` / `get_competitive_insights` for deal mentions.
+A **tabbed competitor deep-dive**. One tab per major competitor (feature the direct competitors and the ones that come up most; cap ~5 to 6). Pull from `list_entities({entityType: competitor})` + `get_entity` per competitor, and `list_findings` / `get_competitor_outcomes` for deal mentions.
 
 **Each competitor panel:**
 - A **verdict badge**: Direct competitor / Adjacent / Build-it-yourself, etc.
 - **What they are**, one neutral line.
 - A **capability comparison table**: rows of capability, "them" vs "Octave" (the workspace company). 3 to 5 rows, grounded in the competitor entity's described capabilities and our stated differentiation. Do not invent feature checkmarks; each row traces to the entity description.
 - **You'll hear / What to say**: the buyer's likely line and the rep's honest counter (a wedge, not a teardown).
-- **Deals they came up in**: pull real opportunities where the competitor was named from `list_findings` / `get_competitive_insights`. If that data is unavailable, show a labeled pending panel rather than inventing deals.
+- **Deals they came up in**: pull real opportunities where the competitor was named from `list_findings` / `get_competitor_outcomes`. If that data is unavailable, show a labeled pending panel rather than inventing deals.
 
 Below the tabs, a **watchlist line** naming lesser competitors and, critically, the **honest-gap** ones: where a competitor entity says intel is thin, say exactly that ("named in deals but we lack verified intel, qualify the buyer directly") instead of inventing a wedge.
 

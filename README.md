@@ -110,7 +110,7 @@ See [**docs/org-instructions/**](docs/org-instructions/) for short and long reco
 | Skill | Description |
 |-------|-------------|
 | `/octave:insights` | Surface findings, trends, and patterns from calls and emails |
-| `/octave:digest` | Turn completed GTM reports into a branded magazine, slide deck, interactive microsite, one pager, executive brief, Markdown digest, or recurring published digest with selectable evidence depth |
+| `/octave:digest` | Turn completed Reports into a branded magazine, slide deck, interactive microsite, one pager, executive brief, Markdown digest, or recurring published digest with selectable evidence depth |
 | `/octave:signals` | Morning intelligence briefing — deals, patterns, and signals demanding attention |
 | `/octave:win-loss-report` | Visual win/loss analysis report as self-contained HTML with charts — patterns, competitor cuts, and deal deep dives |
 | `/octave:icp-refine` | Refine ICP definitions using deal outcome analysis |
@@ -510,7 +510,7 @@ Octave-hosted skill folders (Anthropic Agent Skills structure: root `SKILL.md` +
 - `create_motion_playbook` - Create a Custom Motion Playbook with narrative type `THEMATIC`, `MILESTONE`, `ACCOUNT`, or `COMPETITIVE`
 - `update_motion_playbook` / `delete_motion_playbook`
 - `list_motion_icps` - List Motion ICP cells (persona × segment) for a Motion
-- `find_motion_icp` - Full Motion ICP narrative (Target ICP overview, Operating landscape, Strategic narrative, Pains and consequences, Benefits and impacts, Methodology, References) plus optional Learning Loop learnings and Beats report context
+- `find_motion_icp` - Full Motion ICP narrative (Target ICP overview, Operating landscape, Strategic narrative, Pains and consequences, Benefits and impacts, Methodology, References) plus optional Learning Loop learnings and Report context
 
 ### Legacy Playbook Tools (deprecated)
 Still available for workspaces operating on legacy standalone playbooks, but Motions and Motion Playbooks supersede them for new work. Use `/octave:audit --migrate` to translate.
@@ -552,11 +552,11 @@ Still available for workspaces operating on legacy standalone playbooks, but Mot
 - `search_call_transcripts` - Semantic + keyword search over indexed call transcripts. Returns verbatim, speaker-attributed moments grouped per call, with `recordingUrl` + `startSec` time anchors and live-hydrated linked CRM opportunities (current stage). Filterable by company, persona (`attributedPersonaOIds`, OR across the array), segment (`attributedSegmentOIds`, resolved live from company classifications), speaker side (customer vs. rep), deal outcome (WON/LOST/OPEN), sentiment, and date range. `contentFilter` narrows by exact phrase: `momentPhrases` (the quote itself must contain one), `callPhrases` (the call must mention one anywhere, e.g. "objections raised" + `callPhrases: ["Loops"]` = objections from calls that discussed Loops), and `excludeCallPhrases` (drop calls mentioning one). `list_findings` is the pipeline's paraphrased insight; this is the raw conversation it came from — requires `CAN_ANALYTICS` and indexed transcripts (per-workspace backfill)
 - `get_entity_evidence` - Best verbatim call quotes evidencing one library entity (persona, competitor, objection, use case, proof point). Prefers pipeline-linked moments, falls back to semantic search on the entity name — the entity-anchored composition of `list_findings` and `search_call_transcripts`
 
-### GTM Reports
-Narrative GTM analyses (GTM Explorer / Beats).
-- `list_gtm_reports` - List available GTM Explorer report groups
-- `get_latest_gtm_report` - Get the most recent report (digest across configs in a group)
-- `get_report_run` - Get the full content of a specific report run (title, summary, sections)
+### Reports
+A Report is the standing page about one subject; an Analysis is its written weekly part.
+- `list_reports` - List the workspace's Reports. `groups: true` adds the groups they belong to, `includeUnlisted: true` adds written Reports no page lists, and `analyses: true` returns the latest written Analysis of each Report
+- `get_report` - One Report by its key or a `configOId` from `list_reports`. `include: ["history"]` pages its past runs (`historyLimit`, `historyOffset`); `include: ["readScope"]` returns its question and the filters to pass to `list_findings` / `list_events`
+- `get_report_run` - Get the full content of a specific report run (title, summary, sections); with `reportSectionOId`, the paged evidence behind one section (`evidenceLimit`, `evidenceOffset`)
 
 ### Suggestions
 Proposed library changes (add / edit / merge) from conversation findings, queued for human review.

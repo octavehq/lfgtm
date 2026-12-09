@@ -12,12 +12,12 @@ Call `get_report_run` with `includeEvidence: { perSectionLimit: 3 }`, one run pe
 
 For each important section:
 
-1. Call `get_report_section_evidence` for the exact report section.
+1. Call `get_report_run` with the exact section's `reportSectionOId`, paging its evidence with `evidenceLimit` and `evidenceOffset`. Read the tool's description for what else the call takes and for the names of the fields it returns.
 2. Hydrate promising events with `get_event_detail` when the returned preview lacks required context.
 3. Use `search_call_transcripts` when verbatim, speaker-attributed language is required.
 4. Keep only quotes whose wording and attribution can be verified.
 
-If `get_report_section_evidence` is unavailable, search `list_findings` using the section topic, report window, and relevant filters. State that this fallback may not reproduce the report section's exact evidence set because semantic search is not the same as traversing the section-to-finding links.
+If section evidence is unavailable from `get_report_run`, search `list_findings` using the section topic, report window, and relevant filters. State that this fallback may not reproduce the report section's exact evidence set because semantic search is not the same as traversing the section-to-finding links.
 
 ## Investigative evidence
 

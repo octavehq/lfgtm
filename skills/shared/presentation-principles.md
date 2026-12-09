@@ -1,6 +1,6 @@
 # Presentation Principles: Octave Content
 
-Universal **visual design** rules for all Octave-generated HTML content. These rules apply regardless of document type: Beats reports, battlecards, one-pagers, microsites, briefs, decks.
+Universal **visual design** rules for all Octave-generated HTML content. These rules apply regardless of document type: Reports, battlecards, one-pagers, microsites, briefs, decks.
 
 This file is one of three independent review dimensions:
 
