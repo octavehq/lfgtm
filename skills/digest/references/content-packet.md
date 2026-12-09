@@ -4,7 +4,7 @@
 
 1. Call `verify_connection` and confirm the intended workspace. Recheck identity after a reconnect before continuing retrieval.
 2. Establish audience, decision, exact period, job mode, and relevant business definitions from the request and existing context. Distinguish questions from hypotheses. Ask early when unresolved meaning would materially change a population, claim, or recommendation; explain why and recommend a resolution. Continue independent work while the affected claim waits.
-3. For a recap, use `get_latest_gtm_report` only if its period matches the request. For any other period, call `list_report_runs`: with no arguments it lists the Weekly Beats group's runs across every config, newest window first; pass `groupOId` for another group or `configOId` for one report, and page with `limit` and `offset` until the requested window is covered. Select the runs whose windows fall inside the period and keep skipped or failed runs in the inventory as explained gaps; do not substitute the latest period. Call `list_gtm_reports` when the group or its reports must be named first: each group lists its `configs[]`. Show a compact inventory of titles, periods, statuses, and supported deltas.
+3. For a recap, call `list_reports` with `analyses: true` (add `includeUnlisted: true` to include written Reports no page lists): it returns the latest written Analysis of each Report. Use those only if their period matches the request. For any other period, read each Report's history. Call `list_reports` with `includeUnlisted: true` and `groups: true` to name the Reports and the groups they belong to, then for each Report in scope call `get_report` with `report` (the Report's key, or a `configOId` from `list_reports`) and `include: ["history"]`, and page with `historyLimit` and `historyOffset` until the requested window is covered. History is read one Report at a time: unless the request names a group or a Report, cover every Report the listing returns for the pages the request is about. Read each tool's description for the names of the fields it returns. Select the runs whose windows fall inside the period and keep skipped or failed runs in the inventory as explained gaps; do not substitute the latest period. Show a compact inventory of titles, periods, statuses, and supported deltas.
 4. For an investigation, inspect available tool schemas and source coverage using the research guide, then gather the evidence needed for the user's questions. Do not require an existing completed report.
 
 ### Interactive and recurring modes
@@ -51,7 +51,7 @@ If evidence-display preferences remain unresolved, ask whether to go beyond that
 > 2. Selected details: verified quotes and source context for the most important claims
 > 3. Full receipts: quotes, companies, people, deal context, and source links where available
 
-Explain that options 2 to 3 call `get_report_section_evidence` and may require additional event hydration, so they take longer and consume more tokens. Never fabricate precision to compensate for missing evidence.
+Explain that options 2 to 3 call `get_report_run` with a `reportSectionOId` for each section's full evidence and may require additional event hydration, so they take longer and consume more tokens. Never fabricate precision to compensate for missing evidence.
 
 Follow [evidence-and-links.md](evidence-and-links.md). Keep private deal or person details out of externally shared output unless the user explicitly confirms the audience and inclusion.
 

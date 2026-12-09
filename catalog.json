@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "skills": {
     "abm": {
-      "version": "1.4.5",
+      "version": "1.4.6",
       "title": "Plan an account",
       "kind": "job",
       "about": [
@@ -22,6 +22,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.4.6",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.4.5",
           "date": "2026-12-05",
@@ -109,7 +115,7 @@
       ]
     },
     "ads": {
-      "version": "1.3.3",
+      "version": "1.3.4",
       "title": "Build an ad campaign",
       "kind": "job",
       "about": [
@@ -127,6 +133,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.3.4",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.3.3",
           "date": "2026-12-05",
@@ -202,7 +214,7 @@
       ]
     },
     "ads-resonance": {
-      "version": "1.2.5",
+      "version": "1.2.6",
       "title": "Learn from ad performance",
       "kind": "job",
       "about": [
@@ -219,6 +231,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.2.6",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.2.5",
           "date": "2026-12-05",
@@ -288,7 +306,7 @@
       ]
     },
     "asset-manager": {
-      "version": "1.5.4",
+      "version": "1.5.5",
       "title": "Publish and manage assets",
       "kind": "job",
       "pillars": [
@@ -302,6 +320,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.5.5",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.5.4",
           "date": "2026-12-05",
@@ -395,7 +419,7 @@
       ]
     },
     "audit": {
-      "version": "1.2.5",
+      "version": "1.2.6",
       "title": "Audit the library",
       "kind": "job",
       "about": [
@@ -412,6 +436,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.2.6",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.2.5",
           "date": "2026-12-05",
@@ -481,7 +511,7 @@
       ]
     },
     "battlecard-doc": {
-      "version": "1.4.4",
+      "version": "1.4.5",
       "title": "Build a battlecard",
       "kind": "job",
       "about": [
@@ -505,6 +535,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.4.5",
+          "date": "2026-12-08",
+          "notes": "Reads how deals against a competitor went with get_competitor_outcomes, the current name of get_competitive_insights. Same input and output.",
+          "review": false
+        },
         {
           "version": "1.4.4",
           "date": "2026-12-05",
@@ -586,7 +622,7 @@
       ]
     },
     "call-analyzer": {
-      "version": "1.3.5",
+      "version": "1.3.6",
       "title": "Review a call or thread",
       "kind": "job",
       "about": [
@@ -606,6 +642,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.3.6",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.3.5",
           "date": "2026-12-05",
@@ -681,7 +723,7 @@
       ]
     },
     "champion-deal-room": {
-      "version": "1.5.3",
+      "version": "1.5.4",
       "title": "Arm a champion",
       "kind": "job",
       "about": [
@@ -700,6 +742,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.5.4",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.5.3",
           "date": "2026-12-05",
@@ -775,7 +823,7 @@
       ]
     },
     "deal-coach": {
-      "version": "1.3.5",
+      "version": "1.3.6",
       "title": "Rehearse a deal conversation",
       "kind": "job",
       "about": [
@@ -795,6 +843,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.3.6",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.3.5",
           "date": "2026-12-05",
@@ -870,7 +924,7 @@
       ]
     },
     "deck": {
-      "version": "1.4.3",
+      "version": "1.4.4",
       "title": "Deck",
       "kind": "output",
       "rank": 20,
@@ -890,6 +944,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.4.4",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.4.3",
           "date": "2026-12-05",
@@ -959,7 +1019,7 @@
       ]
     },
     "digest": {
-      "version": "1.3.5",
+      "version": "1.3.6",
       "title": "Recap the period",
       "kind": "job",
       "about": [
@@ -984,6 +1044,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.3.6",
+          "date": "2026-12-08",
+          "notes": "Reads Reports with the current tools: list_reports (analyses: true for the latest written Analysis of each Report; includeUnlisted and groups to name Reports and groups), get_report with include: [\"history\"] for a Report's past runs, and get_report_run with reportSectionOId for a section's evidence. These replace list_gtm_reports, get_latest_gtm_report, list_report_runs and get_report_section_evidence. Backfill status for a Monitor is read with monitor_backfill.",
+          "review": false
+        },
         {
           "version": "1.3.5",
           "date": "2026-12-05",
@@ -1065,7 +1131,7 @@
       ]
     },
     "document": {
-      "version": "1.0.3",
+      "version": "1.0.4",
       "title": "Interactive doc",
       "kind": "output",
       "rank": 10,
@@ -1086,6 +1152,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.0.4",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.0.3",
           "date": "2026-12-05",
@@ -1113,7 +1185,7 @@
       ]
     },
     "generate": {
-      "version": "1.4.3",
+      "version": "1.4.4",
       "title": "Draft a message",
       "kind": "job",
       "about": [
@@ -1133,6 +1205,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.4.4",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.4.3",
           "date": "2026-12-05",
@@ -1208,7 +1286,7 @@
       ]
     },
     "get-brand-components": {
-      "version": "1.7.1",
+      "version": "1.7.2",
       "title": "Capture a brand kit",
       "kind": "job",
       "about": [
@@ -1225,6 +1303,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.7.2",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.7.1",
           "date": "2026-12-06",
@@ -1318,7 +1402,7 @@
       ]
     },
     "icp-refine": {
-      "version": "1.3.5",
+      "version": "1.3.6",
       "title": "Refine the ICP",
       "kind": "job",
       "about": [
@@ -1340,6 +1424,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.3.6",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.3.5",
           "date": "2026-12-05",
@@ -1415,7 +1505,7 @@
       ]
     },
     "insights": {
-      "version": "1.3.5",
+      "version": "1.3.6",
       "title": "Ask what buyers are saying",
       "kind": "job",
       "about": [
@@ -1440,6 +1530,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.3.6",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.3.5",
           "date": "2026-12-05",
@@ -1515,7 +1611,7 @@
       ]
     },
     "library": {
-      "version": "1.2.5",
+      "version": "1.2.6",
       "title": "Look up or edit the library",
       "kind": "job",
       "about": [
@@ -1534,6 +1630,12 @@
         "get_entity_schema"
       ],
       "changelog": [
+        {
+          "version": "1.2.6",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.2.5",
           "date": "2026-12-05",
@@ -1609,7 +1711,7 @@
       ]
     },
     "magazine": {
-      "version": "1.0.3",
+      "version": "1.0.4",
       "title": "Magazine",
       "kind": "output",
       "rank": 40,
@@ -1630,6 +1732,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.0.4",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.0.3",
           "date": "2026-12-05",
@@ -1657,7 +1765,7 @@
       ]
     },
     "meeting-prep": {
-      "version": "1.3.5",
+      "version": "1.3.6",
       "title": "Prepare for a meeting",
       "kind": "job",
       "about": [
@@ -1682,6 +1790,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.3.6",
+          "date": "2026-12-08",
+          "notes": "Reads win and loss patterns with get_competitor_outcomes, the current name of get_competitive_insights. Same input and output.",
+          "review": false
+        },
         {
           "version": "1.3.5",
           "date": "2026-12-05",
@@ -1757,7 +1871,7 @@
       ]
     },
     "microsite": {
-      "version": "1.5.3",
+      "version": "1.5.4",
       "title": "Build a personalized landing page",
       "kind": "job",
       "about": [
@@ -1776,6 +1890,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.5.4",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.5.3",
           "date": "2026-12-05",
@@ -1855,7 +1975,7 @@
       ]
     },
     "one-pager": {
-      "version": "1.5.3",
+      "version": "1.5.4",
       "title": "One-pager",
       "kind": "output",
       "rank": 30,
@@ -1875,6 +1995,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.5.4",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.5.3",
           "date": "2026-12-05",
@@ -1950,7 +2076,7 @@
       ]
     },
     "pipeline": {
-      "version": "1.4.3",
+      "version": "1.4.4",
       "title": "Plan the next move on a deal",
       "kind": "job",
       "about": [
@@ -1973,6 +2099,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.4.4",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.4.3",
           "date": "2026-12-05",
@@ -2048,7 +2180,7 @@
       ]
     },
     "positioning": {
-      "version": "1.3.5",
+      "version": "1.3.6",
       "title": "Build positioning and messaging",
       "kind": "job",
       "about": [
@@ -2066,6 +2198,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.3.6",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.3.5",
           "date": "2026-12-05",
@@ -2141,7 +2279,7 @@
       ]
     },
     "product-launch": {
-      "version": "1.2.5",
+      "version": "1.2.6",
       "title": "Plan a launch",
       "kind": "job",
       "about": [
@@ -2158,6 +2296,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.2.6",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.2.5",
           "date": "2026-12-05",
@@ -2227,7 +2371,7 @@
       ]
     },
     "proposal": {
-      "version": "1.3.5",
+      "version": "1.3.6",
       "title": "Write a proposal",
       "kind": "job",
       "about": [
@@ -2249,6 +2393,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.3.6",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.3.5",
           "date": "2026-12-05",
@@ -2324,7 +2474,7 @@
       ]
     },
     "prospector": {
-      "version": "1.3.3",
+      "version": "1.3.4",
       "title": "Find who to sell to",
       "kind": "job",
       "about": [
@@ -2344,6 +2494,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.3.4",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.3.3",
           "date": "2026-12-05",
@@ -2413,7 +2569,7 @@
       ]
     },
     "public-changelog": {
-      "version": "2.2.5",
+      "version": "2.2.6",
       "title": "Publish the changelog",
       "kind": "job",
       "about": [
@@ -2430,6 +2586,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "2.2.6",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "2.2.5",
           "date": "2026-12-05",
@@ -2505,7 +2667,7 @@
       ]
     },
     "qual-doctor": {
-      "version": "1.2.5",
+      "version": "1.2.6",
       "title": "Tune qualification",
       "kind": "job",
       "about": [
@@ -2522,6 +2684,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.2.6",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.2.5",
           "date": "2026-12-05",
@@ -2591,7 +2759,7 @@
       ]
     },
     "research": {
-      "version": "1.3.5",
+      "version": "1.3.6",
       "title": "Get to know a company or person",
       "kind": "job",
       "about": [
@@ -2615,6 +2783,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.3.6",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.3.5",
           "date": "2026-12-05",
@@ -2690,7 +2864,7 @@
       ]
     },
     "signals": {
-      "version": "1.2.5",
+      "version": "1.2.6",
       "title": "See what needs me today",
       "kind": "job",
       "about": [
@@ -2712,6 +2886,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.2.6",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.2.5",
           "date": "2026-12-05",
@@ -2781,7 +2961,7 @@
       ]
     },
     "train": {
-      "version": "1.3.4",
+      "version": "1.3.5",
       "title": "Onboard a rep",
       "kind": "job",
       "about": [
@@ -2799,6 +2979,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.3.5",
+          "date": "2026-12-08",
+          "notes": "Reads competitor deal mentions with get_competitor_outcomes, the current name of get_competitive_insights. Same input and output.",
+          "review": false
+        },
         {
           "version": "1.3.4",
           "date": "2026-12-05",
@@ -2874,7 +3060,7 @@
       ]
     },
     "win-loss-report": {
-      "version": "1.3.6",
+      "version": "1.3.7",
       "title": "Understand wins and losses",
       "kind": "job",
       "about": [
@@ -2894,6 +3080,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.3.7",
+          "date": "2026-12-08",
+          "notes": "Shared writing and presentation guidance uses the current product word, Reports, for what was called Beats reports. No change to the rules.",
+          "review": false
+        },
         {
           "version": "1.3.6",
           "date": "2026-12-05",
