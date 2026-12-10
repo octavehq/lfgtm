@@ -1,6 +1,6 @@
 # Outreach copy for an account plan (emails and talk tracks)
 
-The email and the talk track are read or heard by the person at the account. Write them the way an experienced rep who knows the product cold writes to someone they respect: specific, concrete, short, in words a person says out loud. The shared [editorial rules](../../shared/editorial-rules.md) apply to every line. These rules come first where they are stricter.
+The email and the talk track are read or heard by the person at the account. Write them the way an experienced rep who knows the product cold writes to someone they respect: specific, concrete, short, in words a person says out loud. The shared [editorial rules](../../shared/editorial-rules.md) and [sendable copy](../../shared/sendable-copy.md) apply to every line. These rules add what an account plan needs (past contact, the buying signal, a plan of several emails) and come first where they are stricter; an account-plan email keeps the length below.
 
 ## What the person never reads or hears
 

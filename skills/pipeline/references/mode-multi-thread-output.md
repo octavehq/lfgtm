@@ -52,7 +52,7 @@ ENGAGEMENT STRATEGY PER STAKEHOLDER
 Persona Match: [Persona]
 Their Priority: [What they care about]
 Message: "[Tailored outreach — different angle than primary contact]"
-Channel: [Email / LinkedIn / Internal intro]
+Channel: [Email / LinkedIn / Internal intro] (messages follow [sendable copy](../../shared/sendable-copy.md))
 Ask: "[Specific CTA]"
 
 [Stakeholder 2]: [Name, Title]
