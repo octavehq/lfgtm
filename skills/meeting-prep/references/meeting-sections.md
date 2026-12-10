@@ -15,6 +15,8 @@ Account facts, operator-reported facts and hypotheses must agree across headings
 
 Health, family and personal-life details said on a call or noted in the CRM stay out of the page, the email drafts and the keep-going prompts ([information principles](../../shared/information-principles.md) rule 19); the delivery message reports how many were left out.
 
+Email drafts and say-and-ask lines follow [sendable copy](../../shared/sendable-copy.md).
+
 ## Delivery: asset and continuing the conversation
 
 No separate chat mode. The deliverable carries its own way back in, so a rep, an internal agent, Claude or ChatGPT can pick it up through the Octave MCP.
