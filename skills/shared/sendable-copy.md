@@ -12,17 +12,22 @@ Emails that run long, sound stiff or recite research back to the reader get igno
 - **Filler:** "I hope this finds you well", "just wanted to reach out", "quick question", "circling back", "touching base", "I came across".
 - **Consultant words:** leverage, streamline, solution, empower, seamless, robust, unlock, synergy, best-in-class.
 - **A fact the sources don't hold.** Never invent a customer, a number or an outcome. A reference customer is described as its record states, nothing more.
+- **Logistics:** pricing, security documents, contracts, scheduling details. They belong in the reply after someone engages, not in outreach.
 
 ## A first email to someone new
 
 - **50 to 90 words** in two or three short paragraphs, readable on a phone without scrolling.
 - **The problem in the buyer's words.** Use the phrase buyers in the workspace use on calls (for example "typing it in twice"), as a question the reader can answer in their head.
-- **One proof:** a peer customer by name and one concrete thing, as its record states it. The product name at most once, the way reps say it.
-- **One small ask, at the end,** answerable with yes or no ("Worth 20 minutes to see how that works?"). Never two asks, never "to compare how you do X and handle Y today".
+- **One proof, or none:** a peer customer by name and one concrete thing it does or got, as its record states it. A customer that can't be named ("an anonymized customer", "a leading retailer") is no proof; leave the proof out. The product name at most once, the way reps say it.
+- **One small ask, at the end,** answerable with yes or no ("Worth 20 minutes to see how that works?"). Never two asks, never "to compare how you do X and handle Y today". The ask uses only words the email already used: no new term, project name or use case appears for the first time in the last line.
 - **Subject:** two to four plain words, lower case, the way a colleague writes one ("orders typed twice"). No question marks, no clickbait.
 - Contractions ("don't", "it's"). No em dashes, exclamation marks, bullets or bold in the email.
 
-Warmer emails (to someone the team has spoken with, or across an account plan) may run longer; the skill's own reference sets their length. Everything else here still applies.
+## An email to someone the team has spoken with
+
+- **One short callback** to what they said, in their words ("you said reviews turn into a reconciliation exercise"), then move on. Never paraphrase their whole point back to them: they know what they said.
+- Then what's new for them, one proof or none, and one ask, as above.
+- These may run a little longer, and an account plan's reference sets its own length. Everything else here still applies.
 
 ### Before and after
 
@@ -52,7 +57,7 @@ Same angle, same proof, same ask, in under 60 words.
 
 ## LinkedIn notes, call openers and talk tracks
 
-- **LinkedIn connection note:** under 280 characters. One line about their world, one reason to connect. No pitch, no link.
+- **LinkedIn connection note:** under 280 characters. One line about their world, one reason to connect. No pitch, no link, and no self-introduction ("I work on…", "I lead…"): the profile says who you are.
 - **Call opener:** one question the person can answer from their own week ("When a rush order lands in a busy week, how does the next shift find out?"), then stop.
 - **Talk track:** script the rep says, never advice to the rep. One sentence on what the product does for this person, then one question.
 - **Outreach angles** (pain-led, trigger, proof, insight): each opening line follows the same rules, one sentence, one question or one fact.
