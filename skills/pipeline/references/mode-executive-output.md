@@ -26,7 +26,7 @@ Lead with: "[Business impact statement]"
 Proof: "[Executive-level proof point — revenue, competitive advantage, risk reduction]"
 
 Draft Executive Email/Message:
-[Short, direct, business-focused message from your exec to their exec]
+[Short, direct, business-focused message from your exec to their exec, following [sendable copy](../../shared/sendable-copy.md)]
 
 ---
 

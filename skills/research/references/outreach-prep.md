@@ -1,5 +1,7 @@
 # Outreach Prep
 
+Every opening line, angle and any email or message drafted from this prep follows [sendable copy](../../shared/sendable-copy.md): short, in the buyer's own words, one ask, and never research recited back to the reader.
+
 ```
 OUTREACH PREP: [Person] at [Company]
 ====================================
@@ -74,9 +76,10 @@ PERSONALIZATION ELEMENTS
 Use these in your outreach:
 
 • Company-specific: "[Recent news, initiative, or challenge]"
-• Role-specific: "[Something relevant to their title/function]"
-• Person-specific: "[LinkedIn activity, podcast appearance, etc.]"
+• Role-specific: "[Something relevant to their function]"
 • Timing: "[Why now is relevant - quarter end, planning season, etc.]"
+
+Use at most one of these in any one message, and only when it sets up the problem. A message that lists several reads as surveillance.
 
 ---
 
