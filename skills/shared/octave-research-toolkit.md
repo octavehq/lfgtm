@@ -112,6 +112,7 @@ This turns a generic "here's our product" asset into "here's what we heard from 
 | Recent findings | `list_findings({ query: "<company or topic>", startDate: "<90 days ago>" })` | Conversation-based insights from calls |
 | Deal events | `list_events({ filters: { companyDomains: ["<domain>"] } })` | Deal history and timeline |
 | Event details | `get_event_detail({ eventOId })` | Deep dive on a specific past interaction |
+| How this company or person operates | `get_characteristics_or_traits_held({ companyDomain })` or `({ email })` | Positions past sales calls showed, each with its level and calls. Only listed where the organization has Characteristics and Traits turned on; skip it otherwise. Treat an `EARLY_SIGNAL` as something to check. See [entity model](entity-model.md#characteristics-and-traits) |
 | Synthesized prep | `generate_call_prep({ companyDomain })` | A single comprehensive brief to work from (verify its claims) |
 
 ### Verbatim call evidence: quotes, not paraphrases

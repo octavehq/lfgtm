@@ -29,6 +29,19 @@ The single source of truth for Octave entity types, their `entityType` values, a
 | Proof Point | `proof_point` | `pp_` | Sourced substantiation or outcomes; preserve measured/reported status, applicability and external-use limits. Quantify only when supported. |
 | Reference | `reference` | `re_` | Reference narrative; verify actual customer relationship, claim scope and approved use before treating it as a customer example. |
 | Brand Voice | `brand_voice` | `bv_` | Tone and voice guidelines for generation |
+| Characteristic | `characteristic` | `chr_` | A question about a company with fixed answers, its positions (`chp_`). Only where turned on; see below |
+| Trait | `trait` | `trt_` | A question about a person with fixed answers, its positions (`trp_`). Only where turned on; see below |
+
+### Characteristics and Traits
+
+The app calls these Company Characteristics and Individual Traits. Octave reads each sales call for which position the buyer's company or person holds ("who builds its tooling: its own engineers", "how they evaluate a tool: wants a hands-on trial"). They are turned on per organization: where they are off, the library tools refuse the two types and `get_characteristics_or_traits_held` is not listed. Then carry on without them, and do not report it as a failure.
+
+- **Definitions:** `list_entities` / `get_entity` with the two types. `data` holds the positions and the recognition rule calls are read with. Switched-off ones are listed too; check `active`.
+- **Who holds what:** `get_characteristics_or_traits_held` with one of `companyDomain`, `contactCompanyOId`, `email`, `contactOId` (what that company or person holds), or `oId` (who holds each position). Each holding has a level and the calls that show it. `ESTABLISHED` can be stated as how they work. `EARLY_SIGNAL` is one call, or calls that disagree: say it as something to check. An empty list means no call has shown one, not that none applies.
+- **Filtering events:** `filters.heldPositions` (position oIds from `get_entity`) on `list_events`, `count_events` and the other event analytics tools keeps every event of the companies and people who hold the positions, not only the calls that showed them. Positions of one Characteristic or Trait widen the match; different ones narrow it. Established only, unless `includeEarlySignals` is true: say so when you include them.
+- **Grouping and comparing:** `by: "characteristic_or_trait"` with its `dimensionOId` in `top_event_entities` and `get_event_cross_tab`, or as `stratifyBy` in `compare_cohorts`. In the first two a company or person can count under several positions, so never add the groups up. Established only here too, unless the grouping sets `includeEarlySignals`.
+- **Findings:** `CALL_COMPANY_CHARACTERISTIC` and `CALL_PERSON_TRAIT`. Their text is Octave's one-sentence reason, not a buyer quote. Where the finding's metadata is returned, `matchedOId` is the position; null means the buyer showed something no position describes.
+- **Writes:** verbatim only, by a workspace or organization owner. See the library skill's method.
 
 
 ## Dedicated tools and returned identities

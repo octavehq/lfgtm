@@ -501,6 +501,10 @@ Octave-hosted skill folders (Anthropic Agent Skills structure: root `SKILL.md` +
 - `delete_entity` - Delete any entity type (soft delete)
 - `link_entities_to_offering` - Link or unlink library entities (personas, segments, competitors, proof points, references, etc.) to a specific offering. Drives which entities appear in each Motion's matrix.
 
+### Characteristics and Traits
+Company Characteristics and Individual Traits: questions about a buyer with fixed answers (positions), read from sales calls. Turned on per organization. The library tools read and write them with `entityType` `characteristic` or `trait` (verbatim writes only).
+- `get_characteristics_or_traits_held` - What one company or person holds, or who holds each position, with the calls that show it
+
 ### Motions
 - `list_motions` - List all Motions in the workspace
 - `get_motion` - Full details for a Motion
