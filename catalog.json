@@ -1663,7 +1663,7 @@
       ]
     },
     "meeting-prep": {
-      "version": "1.3.6",
+      "version": "1.4.0",
       "title": "Prepare for a meeting",
       "kind": "job",
       "about": [
@@ -1688,6 +1688,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.4.0",
+          "date": "2026-12-22",
+          "notes": "When fewer than three closed deals match on segment, persona and competitor or concern, the prep drops the competitor or concern, looks again, and names both searches, instead of reporting not enough data.",
+          "review": false
+        },
         {
           "version": "1.3.6",
           "date": "2026-12-10",
