@@ -4,6 +4,10 @@ Anything a rep sends or says to someone at an account is read by that person, no
 
 Emails that run long, sound stiff or recite research back to the reader get ignored. These rules keep them short and human.
 
+## The person's instructions come first
+
+These are defaults for when nobody has said otherwise. When the person asks for something specific, do that: their own draft or template, a house voice or style guide, a length, a sign-off, a channel, a sequence they've planned, a detail they want mentioned, or a direct instruction ("make it longer", "mention the pricing", "two asks are fine"). Follow it even where it departs from a rule below; if it is likely to hurt the reply rate, say so once in a line beside the draft, then write it their way. The one rule that never bends: no fact the sources don't hold.
+
 ## What the reader never reads
 
 - **Research recited back.** At most one detail about their company, and only when it sets up the problem. Never a list of facts from their website or LinkedIn ("you just opened a second site, doubled the team and are hiring again"): it reads as surveillance and as a template.
@@ -22,11 +26,13 @@ Emails that run long, sound stiff or recite research back to the reader get igno
 - **One small ask, at the end,** answerable with yes or no ("Worth 20 minutes to see how that works?"). Never two asks, never "to compare how you do X and handle Y today". The ask uses only words the email already used: no new term, project name or use case appears for the first time in the last line.
 - **Subject:** two to four plain words, lower case, the way a colleague writes one ("orders typed twice"). No question marks, no clickbait.
 - Contractions ("don't", "it's"). No em dashes, exclamation marks, bullets or bold in the email.
+- **Sign it `{rep name}`** unless the person says who sends it. Never a name taken from the CRM's deal owner.
 
 ## An email to someone the team has spoken with
 
 - **One short callback** to what they said, in their words ("you said reviews turn into a reconciliation exercise"), then move on. Never paraphrase their whole point back to them: they know what they said.
 - Then what's new for them, one proof or none, and one ask, as above.
+- **Right after a meeting,** one line of logistics is fine ("I'll send the security docs separately"). Still one ask: a time to meet is the ask, not a second question after it.
 - These may run a little longer, and an account plan's reference sets its own length. Everything else here still applies.
 
 ### Before and after
@@ -58,7 +64,7 @@ Same angle, same proof, same ask, in under 60 words.
 ## LinkedIn notes, call openers and talk tracks
 
 - **LinkedIn connection note:** under 280 characters. One line about their world, one reason to connect. No pitch, no link, and no self-introduction ("I work on…", "I lead…"): the profile says who you are.
-- **Call opener:** one question the person can answer from their own week ("When a rush order lands in a busy week, how does the next shift find out?"), then stop.
+- **Call opener:** at most two sentences, the question last: one the person can answer from their own week ("When a rush order lands in a busy week, how does the next shift find out?"). No scripted preamble ("I know I'm calling out of the blue", "is now a bad time"), no pitch, then stop.
 - **Talk track:** script the rep says, never advice to the rep. One sentence on what the product does for this person, then one question.
 - **Outreach angles** (pain-led, trigger, proof, insight): each opening line follows the same rules, one sentence, one question or one fact.
 
