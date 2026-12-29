@@ -1,6 +1,6 @@
 ---
 name: abm
-description: Account-based planning for one company or for a cohort. For a named company it maps stakeholders, matches personas and plans coordinated outreach. For a segment, a cohort or a list of accounts it writes a cohort plan with who is in it, the one angle they share (from won deals that look like them), tiers, and the plays per tier. Use when user says "plan for [company]", "account plan", "stakeholder map", "ABM strategy", "campaign for this segment", "ABM campaign", "plan these accounts", "tier this list", or mentions targeting a specific named company or a named segment. Do NOT use to find new accounts; use /octave:prospector instead.
+description: Account-based planning for accounts without a live deal, either one company or a cohort. For a named company it maps stakeholders, matches personas and plans coordinated outreach. For a segment, a cohort or a list of accounts it writes a cohort plan with who is in it, the one angle they share (from won deals that look like them), tiers, and the plays per tier. Use when user says "plan for [company]", "account plan" for a company with no open deal, "stakeholder map", "ABM strategy", "campaign for this segment", "ABM campaign", "plan these accounts", "tier this list", or mentions targeting a specific named company or a named segment. Do NOT use for the plan of an open or closed deal; use /octave:account-plan instead. Do NOT use to find new accounts; use /octave:prospector instead.
 ---
 
 # /octave:abm - Account and Cohort Planner
@@ -37,7 +37,7 @@ Read only the reference for the selected mode, then the format/layout references
 
 ## Delivery and changes
 
-Apply [output readiness](../shared/output-readiness.md) to text and artifacts. HTML also uses the [review protocol](../shared/protocol.md) and the matching format checks. A working preview can be shared with its status; unrun checks are NOT RUN. Reviewers return findings on an immutable version; one author applies edits and rechecks the final version.
+Apply [output readiness](../shared/output-readiness.md) to text and artifacts. Every line should depend on this customer's own data ([what makes the output different](../shared/octave-value.md)). HTML also uses the [review protocol](../shared/protocol.md) and the matching format checks. A working preview can be shared with its status; unrun checks are NOT RUN. Reviewers return findings on an immutable version; one author applies edits and rechecks the final version.
 
 For visual output, inherit the selected sender/workspace brand through [brand kit usage](../shared/brand-kit-usage.md); honor an explicit override and avoid repeated brand extraction. Public hosting requires the approved audience and publish manifest, followed by URL/access/link verification.
 
