@@ -14,6 +14,19 @@ The next milestone and the steps belong to the deal, not to this page. Take them
 
 Never turn the plan into 30, 60 and 90 days.
 
+## Think before writing
+
+The steps come with their thinking done. The parts written here (the reason under Now, a response to a risk, the message) need the same. For each, settle first:
+
+- **The goal.** The buyer's decision it serves, not the errand. Sending a document is never the goal.
+- **What makes them hesitate.** What this person asked more than once, doubted, or has to defend to somebody else. Look for the worry under the request.
+- **How to win it with this person.** What we do for what they care about, against what they would do instead: a competitor, building it, staying as they are.
+- **Whether we have seen it before.** A proof in the library, or a similar deal, that is really about the same worry. When none fits, leave proof out and say nothing about it.
+
+Say what was seen and what it suggests; never state a guess about someone as fact.
+
+An invented example. An errand: "Send Priya the pricing page and ask who approves." Advice: "Show Priya the most they could pay in year one before any feature. Overages burned them on their last tool, and they have to defend this number to finance."
+
 ## The parts of the page
 
 ### 1. The milestone
@@ -24,7 +37,7 @@ The headline. Beside it, the buyer's next booked meeting: what it is and its dat
 
 One stop per group of steps, left to right.
 
-- **Now** is the large card: the step as its headline, one or two sentences on why it is first or what to find out, and a link to the message below.
+- **Now** is the large card: the step as its headline, one or two sentences on the point to make and why it lands with this person, and a link to the message below.
 - **Next** is one stop. Split it into "before" and "on" the booked meeting only when the steps already fall in that order, so nothing moves. The milestone's flag sits at the end of the last Next stop.
 - **Later** is what follows the milestone.
 
@@ -47,13 +60,13 @@ The heading above the map says the one thing it shows, in a sentence: who backs 
 
 ### 4. What could stop this
 
-At most three real threats, the most likely first. Each has a short name, one line on who raised it or what shows it, and one response: what to do or bring. When a similar closed deal faced the same thing and the record says what worked, the response uses it.
+At most three real threats, the most likely first. Each has a short name, one line on who raised it or what shows it, and one response: the point to make or the thing to show, and why it answers the worry behind it. Asking another question is a response only when nothing on record hints at the answer. When a similar closed deal faced the same thing and the record says what worked, the response uses it.
 
 **No risk in the record:** leave the whole part out. Do not fill it with general risks, and do not say there are none.
 
 ### 5. Ready to send
 
-The message for the Now step (or the first Next step when there is no Now), short, the way a person would write it to someone they know, with one ask. When that step is a call or a meeting, write the opening line and the question to ask instead, and title the part "Ready to say". When neither the step nor the record names anyone to write to, leave the part out.
+The message for the Now step (or the first Next step when there is no Now), short, the way a person would write it to someone they know, with one ask. It opens on what this person cares about and makes the point that wins it; it never tells the buyer what we think makes them hesitate. When that step is a call or a meeting, write the opening line and the question to ask instead, and title the part "Ready to say". When neither the step nor the record names anyone to write to, leave the part out.
 
 ## A closed deal
 
@@ -80,7 +93,8 @@ Plain words and short sentences, as one rep would explain it to another. No em d
 - [ ] The milestone matches the deal's word for word, and every step is there, in order, in its group.
 - [ ] The first screen shows the milestone and the Now step.
 - [ ] Each person's stance has something they said or did behind it.
-- [ ] Each risk has a response, and each response is something we can do.
+- [ ] Each risk has a response that answers the worry behind it, and each response is something we can do.
+- [ ] Every line of advice says why it lands with that person, and none is a bare errand.
 - [ ] The message does the Now step's job, with one ask, and shows the buyer nothing internal.
 - [ ] Nothing on the page says what the record or the host lacks.
 - [ ] No empty slot, no example text left from the markup, no part standing with nothing in it.
