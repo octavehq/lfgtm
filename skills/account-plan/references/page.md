@@ -9,7 +9,7 @@ Rules the markup depends on:
 - **`--plan-now` and `--plan-now-ink` are the one color choice.** Keep the accent when one of `--brand-primary-ink`, `--brand-ink` or `--brand-bg` reads on it at 4.5:1 or better, and set `--plan-now-ink` to that one. Otherwise use `--brand-primary` with `--brand-primary-ink`.
 - **Labels are sentence case**, not uppercase: they carry dates and names.
 - **No navigation, tabs, footer or buttons.** The page is short enough to read whole.
-- **Longer text has a class.** A milestone over 90 characters takes `class="long"` on the `h1`; a Now step over 90 characters takes it on its `h2`. Never shorten either to fit.
+- **Longer text has a class.** A headline over 90 characters takes `class="long"` on the `h1`; a Now step over 90 characters takes it on its `h2`. Never shorten either to fit.
 - **A lane of three or more people takes `wide`** when another lane has fewer.
 
 ```html
@@ -77,11 +77,26 @@ a:focus-visible{outline:2px solid var(--plan-mark);outline-offset:3px}
 .card li b{color:var(--brand-ink)}
 .card li+li{margin-top:12px;padding-top:12px;border-top:1px solid var(--plan-line)}
 .now .card{display:flex;flex-direction:column;gap:14px;border-color:var(--plan-now);background:var(--plan-now);color:var(--plan-now-ink)}
-.now h2,.now a{color:var(--plan-now-ink)}
+.now h2{color:var(--plan-now-ink)}
 .now h2.long{font-size:24px;line-height:1.2}
-.now a{margin-top:auto;text-underline-offset:4px}
 
 section{padding-top:52px}
+.lead{max-width:68ch;margin-top:14px;font-size:18px;line-height:1.5}
+.case{display:flex;gap:40px;padding-top:28px;border-top:1px solid var(--plan-line)}
+.case>div{flex:1 1 0;min-width:0}
+.case h2,.win h2{font-size:20px;line-height:1.2;margin-bottom:10px}
+.case p+p,.win p+p{margin-top:10px}
+.win{display:flex;gap:16px}
+.win .card{flex:1 1 0;min-width:0}
+.win .key-play{flex-grow:1.3;border-color:var(--plan-now);background:var(--plan-now);color:var(--plan-now-ink)}
+.win .key-play h2,.win .key-play h3{color:var(--plan-now-ink)}
+.win h3{font-size:24px;line-height:1.18;margin-bottom:10px}
+.why{display:grid;gap:0}
+.why li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) 110px;gap:8px 28px;padding:16px 0;border-top:1px solid var(--plan-line)}
+.why li:first-child{padding-top:0;border-top:0}
+.why b{color:var(--brand-ink)}
+.why small{font-size:14px;color:var(--plan-quiet);text-align:right}
+.goal{max-width:46ch;margin-top:6px;color:var(--brand-ink);font-family:var(--brand-font-heading);font-size:24px;font-weight:var(--plan-heading);line-height:1.2}
 .sec{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px 32px;margin-bottom:20px}
 .sec h2{max-width:34ch}
 .key{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
@@ -112,26 +127,21 @@ section{padding-top:52px}
 .against small{color:var(--plan-text)}
 .person p{margin-top:9px;font-size:15px;line-height:1.38}
 
-.end{display:flex;gap:32px}
-.end>*{flex:1 1 0;min-width:0}
-.end>*:only-child{max-width:760px}
-.end h2{margin-bottom:20px}
-.risks{display:grid;gap:12px}
+.risks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:12px}
+.risk:only-child{max-width:760px}
 .risk{padding:18px 20px;border:1px solid var(--plan-line);border-radius:var(--plan-radius);background:var(--plan-surface);color:var(--plan-text)}
 .risk h3{font-size:20px;line-height:1.2}
 .risk p{margin-top:5px;font-size:15px}
 .risk .do{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;margin-top:10px;color:var(--brand-ink);font-size:16px}
 .do svg{margin-top:5px;color:var(--plan-mark)}
-.letter{padding:28px 32px;border:1px solid var(--plan-paper-line);border-radius:var(--plan-radius);background:var(--plan-paper);color:var(--plan-paper-ink)}
-.letter .head{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--plan-paper-line);font-size:15px}
-.letter p+p{margin-top:12px}
-.letter .head p+p{margin-top:2px}
 main{padding-bottom:64px}
 
 @media (max-width:900px){
   .hero{display:block}
   .meet{max-width:none;margin-top:20px;text-align:left}
-  .route,.end{flex-direction:column;gap:24px}
+  .route,.case,.win{flex-direction:column;gap:24px}
+  .why li{grid-template-columns:1fr;gap:4px}
+  .why small{text-align:left}
   .mark{min-height:0}
   .mark::before{right:0}
   .lane,.lane.wide{flex:1 1 100%}
@@ -140,11 +150,10 @@ main{padding-bottom:64px}
   .wrap{width:calc(100% - 32px)}
   .hero h1{font-size:34px}
   .hero h1.long,h2{font-size:26px}
-  .letter{padding:22px 20px}
 }
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .stop,.person,.risk,.letter{break-inside:avoid}
+  .stop,.person,.risk,.win .card,.why li{break-inside:avoid}
   h2,h3,.sec{break-after:avoid}
   section{padding-top:32px}
 }
@@ -160,43 +169,39 @@ main{padding-bottom:64px}
 <main class="wrap">
 <div class="hero">
   <div>
-    <!-- "Next milestone". No milestone on the deal: "Now". Closed won: "Won. First milestone". Closed lost: "Closed. What would reopen it". -->
-    <p class="label">Next milestone</p>
-    <h1>{{The milestone, word for word}}</h1>
+    <!-- Closed won: "Won. How we grow from here". Closed lost: "Closed. What would reopen it". -->
+    <p class="label">How we win</p>
+    <h1>{{The strategy in one sentence}}</h1>
+    <p class="lead">{{The approach: what we lead with, who carries it, what we hold back}}</p>
   </div>
   <!-- Only when a meeting with the buyer is booked. -->
   <div class="meet"><p class="label">{{What the meeting is}}</p><b>{{Weekday, Month day}}</b></div>
 </div>
 
-<div class="route">
-  <!-- Leave out a stop with no steps. -->
-  <div class="stop now">
-    <div class="mark"><p class="label"><b>Now</b></p></div>
-    <div class="card">
-      <h2>{{The Now step}}</h2>
-      <p>{{Why it is first, or what to find out}}</p>
-      <!-- Only when the message is on the page. "What to say is below" for a call or meeting. -->
-      <a href="#message">The message is below</a>
-    </div>
-  </div>
-  <!-- One Next stop, or two when a meeting splits the steps in the order they are already in:
-       "<b>Next</b>, before {{date}}" and "<b>Next</b>, on {{date}}". -->
-  <div class="stop">
-    <div class="mark"><p class="label"><b>Next</b></p>
-      <!-- On the last Next stop only. With no Next stop, on Now. -->
-      <span class="flag">Milestone</span></div>
-    <div class="card"><ul>
-      <!-- One per step, in order. No name: start with the step. -->
-      <li><b>{{Name}}:</b> {{the step}}</li>
-    </ul></div>
-  </div>
-  <div class="stop">
-    <div class="mark"><p class="label"><b>Later</b></p></div>
-    <div class="card"><ul>
-      <li><b>{{Name}}:</b> {{the step}}</li>
-    </ul></div>
-  </div>
+<!-- Leave out a part with nothing real in it. -->
+<div class="case">
+  <div><h2>Who they are</h2><p>{{…}}</p></div>
+  <div><h2>Why they need us</h2><p>{{…}}</p></div>
+  <div><h2>Our right to win</h2><p>{{…}}</p></div>
 </div>
+
+<section>
+  <div class="win">
+    <div class="card key-play"><h2>Killer use case</h2><h3>{{The job, in a few words}}</h3><p>{{What it does for them, how they reacted, what it opens up}}</p></div>
+    <div class="card"><h2>Our strongest position</h2><p>{{The one argument, and the proof that carries it}}</p></div>
+    <!-- The strongest alternative: a competitor, a tool they own, building it, or no change. -->
+    <div class="card"><h2>Up against: {{name}}</h2><p>{{Why they might pick it}}</p><p>{{How we win against it}}</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec"><h2>Why now</h2></div>
+  <!-- One to four. With none: one p that says so and what we would have to create. -->
+  <ul class="why">
+    <!-- small: "They told us", "Public" (a link to the source when there is one) or "Our read". -->
+    <li><b>{{What is happening, and when}}</b><span>{{What it means for this deal}}</span><small>{{They told us}}</small></li>
+  </ul>
+</section>
 
 <!-- Leave out when the record names nobody. -->
 <section>
@@ -224,30 +229,53 @@ main{padding-bottom:64px}
   </div>
 </section>
 
-<!-- Leave out either half with nothing to show; leave out the section when both are. -->
-<section class="end">
-  <div>
-    <!-- Closed lost: "What lost it". -->
-    <h2>What could stop this</h2>
-    <div class="risks">
-      <!-- One to three. -->
-      <div class="risk">
-        <h3>{{The risk in a few words}}</h3>
-        <p>{{Who raised it, or what shows it}}</p>
-        <p class="do"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5"/></svg><span>{{What to do or bring}}</span></p>
-      </div>
+<!-- Leave out with nothing to show. -->
+<section>
+  <!-- Closed lost: "What lost it". -->
+  <div class="sec"><h2>What could stop this</h2></div>
+  <div class="risks">
+    <!-- One to four. -->
+    <div class="risk">
+      <h3>{{The risk in a few words}}</h3>
+      <p>{{What shows it, or our reasoning when nobody has said it}}</p>
+      <p class="do"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5"/></svg><span>{{What to do or bring}}</span></p>
     </div>
   </div>
-  <div id="message">
-    <!-- "Ready to say" for a call or a meeting. -->
-    <h2>Ready to send</h2>
-    <div class="letter">
-      <!-- Leave the head out for "Ready to say". -->
-      <div class="head"><p>To: {{Name}}</p><p>Subject: {{Subject}}</p></div>
-      <p>{{One paragraph per p}}</p>
-      <p>{{Sign-off}}<br>{{Sender}}</p>
+</section>
+
+<section>
+  <div class="sec"><div>
+    <!-- No milestone on the deal: leave out both lines. -->
+    <p class="label">Next milestone</p>
+    <p class="goal">{{The milestone, word for word}}</p>
+  </div></div>
+<div class="route">
+  <!-- Leave out a stop with no steps. -->
+  <div class="stop now">
+    <div class="mark"><p class="label"><b>Now</b></p></div>
+    <div class="card">
+      <h2>{{The Now step}}</h2>
+      <p>{{What is at stake, and why it lands with this person}}</p>
     </div>
   </div>
+  <!-- One Next stop, or two when a meeting splits the steps in the order they are already in:
+       "<b>Next</b>, before {{date}}" and "<b>Next</b>, on {{date}}". -->
+  <div class="stop">
+    <div class="mark"><p class="label"><b>Next</b></p>
+      <!-- On the last Next stop only. With no Next stop, on Now. -->
+      <span class="flag">Milestone</span></div>
+    <div class="card"><ul>
+      <!-- One per step, in order. No name: start with the step. -->
+      <li><b>{{Name}}:</b> {{the step}}</li>
+    </ul></div>
+  </div>
+  <div class="stop">
+    <div class="mark"><p class="label"><b>Later</b></p></div>
+    <div class="card"><ul>
+      <li><b>{{Name}}:</b> {{the step}}</li>
+    </ul></div>
+  </div>
+</div>
 </section>
 </main>
 </body>

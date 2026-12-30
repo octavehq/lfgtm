@@ -101,7 +101,7 @@ See [**docs/org-instructions/**](docs/org-instructions/) for short and long reco
 | Skill | Description |
 |-------|-------------|
 | `/octave:pipeline` | Deal-level coaching — stalled deals, multi-threading, competitive |
-| `/octave:account-plan` | One-page plan for a live deal: milestone, steps, people, risks and a message to send |
+| `/octave:account-plan` | How we win a live deal: our right to win, the use case to lead with, competition, people, risks and steps |
 | `/octave:call-analyzer` | Analyze conversations for resonance, adherence, differentiation |
 | `/octave:train` | Practice selling — role-play simulations, quizzes, guided learning |
 | `/octave:deal-coach` | Methodology-driven deal coaching — role-play, microsites, decks, and quizzes around Resonate/Elevate/Compel |
@@ -231,12 +231,13 @@ Account-based planning for accounts without a live deal (for a deal, use `/octav
 ```
 
 ### /octave:account-plan
-One page for a live deal, read in two minutes:
-- The next milestone as the headline, with the next booked meeting
-- The steps that reach it as Now, Next and Later
+How we intend to win a live deal, on one page:
+- The strategy as the headline, then who they are, why they need us and our right to win
+- The use case to lead with, our strongest position and the strongest alternative
+- What could make them move now, and where we know it from
 - The people grouped by their part in the decision, with where each one stands and who is still to meet
-- Up to three risks, each with a response
-- A message ready to send for the first step
+- What could stop it, including what nobody has said, each with a response
+- The next milestone and its steps as Now, Next and Later
 - A closed deal gets its handoff, or what would reopen it
 
 ```
