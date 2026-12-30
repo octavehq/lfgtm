@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "skills": {
     "abm": {
-      "version": "1.4.6",
-      "title": "Plan an account",
+      "version": "1.4.7",
+      "title": "Plan outreach to an account",
       "kind": "job",
       "about": [
         "company",
@@ -22,6 +22,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.4.7",
+          "date": "2026-12-29",
+          "notes": "Says when to use it: accounts, segments and lists without a live deal. The plan for a deal is now its own skill, account-plan. The method is unchanged.",
+          "review": false
+        },
         {
           "version": "1.4.6",
           "date": "2026-12-10",
@@ -110,6 +116,33 @@
           "version": "1.0.0",
           "date": "2026-09-18",
           "notes": "Initial catalogued release",
+          "review": false
+        }
+      ]
+    },
+    "account-plan": {
+      "version": "1.0.0",
+      "title": "Plan a live deal",
+      "kind": "job",
+      "about": [
+        "deal"
+      ],
+      "pillars": [
+        "deal-execution"
+      ],
+      "rank": 25,
+      "default": true,
+      "owner": "octave",
+      "runtimes": [
+        "octave-managed",
+        "claude-code"
+      ],
+      "requiredTools": [],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-29",
+          "notes": "The account plan for one live deal on one page: how we win this company, who they are and why they need us, the use case to lead with, the strongest alternative, what could make them move now, the people by their part in the decision, what could stop it, and the steps as Now, Next and Later.",
           "review": false
         }
       ]

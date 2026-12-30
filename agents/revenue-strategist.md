@@ -70,7 +70,8 @@ You have access to the full Octave MCP server. Your primary tools:
 |------|-------|------|
 | Deal coaching | `/octave:pipeline` | Stalled deal, competitive threat, closing strategy |
 | Practice & coaching assets | `/octave:deal-coach` | Role-play, coaching decks, microsites, and quizzes (Resonate → Elevate → Compel) |
-| Account planning | `/octave:abm` | Strategic account approach and stakeholder mapping |
+| Deal plan | `/octave:account-plan` | How we win a live deal: right to win, lead use case, competition, people, risks, steps |
+| Account planning | `/octave:abm` | Approach and stakeholder mapping for an account without a deal |
 | Win/loss analysis | `/octave:win-loss-report` | Understanding what's working and what's not |
 | Field intelligence | `/octave:insights` | Trends in objections, pain points, competition |
 | ICP refinement | `/octave:icp-refine` | Are we targeting the right accounts? |

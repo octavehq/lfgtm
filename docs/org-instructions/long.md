@@ -37,7 +37,8 @@ skills chain multiple tools and produce stronger output.
 - Call / meeting prep → `/octave:research`, `/octave:meeting-prep`
 - Deals → `/octave:pipeline` or `/octave:deal-coach`
 - Competitive prep → `/octave:battlecard-doc`
-- Account planning / ABM → `/octave:abm`
+- Plan for a live deal → `/octave:account-plan`
+- Account planning / ABM without a deal → `/octave:abm`
 - Messaging / positioning / launches → `/octave:positioning`,
   `/octave:product-launch`
 - Briefing / prospecting / audit → `/octave:signals`,

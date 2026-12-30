@@ -94,13 +94,14 @@ See [**docs/org-instructions/**](docs/org-instructions/) for short and long reco
 |-------|-------------|
 | `/octave:research` | Context-aware prep for calls, demos, outreach, deal reviews |
 | `/octave:prospector` | Find lookalikes of your won deals, or ICP-fit prospects from your library, then enrich and qualify them |
-| `/octave:abm` | Account-based planning for one company (stakeholders and outreach) or a segment or cohort (angle, tiers, plays) |
+| `/octave:abm` | Account-based planning without a live deal: one company (stakeholders and outreach) or a segment or cohort (angle, tiers, plays) |
 
 ### Sales Enablement Skills
 
 | Skill | Description |
 |-------|-------------|
 | `/octave:pipeline` | Deal-level coaching — stalled deals, multi-threading, competitive |
+| `/octave:account-plan` | How we win a live deal: our right to win, the use case to lead with, competition, people, risks and steps |
 | `/octave:call-analyzer` | Analyze conversations for resonance, adherence, differentiation |
 | `/octave:train` | Practice selling — role-play simulations, quizzes, guided learning |
 | `/octave:deal-coach` | Methodology-driven deal coaching — role-play, microsites, decks, and quizzes around Resonate/Elevate/Compel |
@@ -213,7 +214,7 @@ HTML or text competitive battlecards grounded in available evidence:
 ```
 
 ### /octave:abm
-Account-based planning:
+Account-based planning for accounts without a live deal (for a deal, use `/octave:account-plan`):
 - Deep account research and ICP scoring
 - Stakeholder mapping with persona matching
 - Per-stakeholder messaging strategy
@@ -227,6 +228,21 @@ Account-based planning:
 /octave:abm "Acme Corp" --depth quick
 /octave:abm --segment "Healthcare"
 /octave:abm --accounts accounts.csv
+```
+
+### /octave:account-plan
+How we intend to win a live deal, on one page:
+- The strategy as the headline, then who they are, why they need us and our right to win
+- The use case to lead with, our strongest position and the strongest alternative
+- What could make them move now, and where we know it from
+- The people grouped by their part in the decision, with where each one stands and who is still to meet
+- What could stop it, including what nobody has said, each with a response
+- The next milestone and its steps as Now, Next and Later
+- A closed deal gets its handoff, or what would reopen it
+
+```
+/octave:account-plan acme.com
+/octave:account-plan "Acme renewal"
 ```
 
 ### /octave:pipeline
@@ -649,6 +665,7 @@ The workspace's own company profile (singleton).
 ├── skills/                      # Skill definitions (each: SKILL.md + optional references/)
 │   ├── shared/                  # Cross-skill reference layer (editorial & information rules, presentation principles, review protocol, entity model, style presets, formats/) — not a skill
 │   ├── abm/                     # Account-based planning
+│   ├── account-plan/            # One-page plan for a live deal
 │   ├── ads/                     # Ad campaign builder
 │   ├── ads-resonance/           # Ad performance resonance loop + prediction cards
 │   ├── asset-manager/           # Publish & manage hosted assets (bundled upload/download scripts)

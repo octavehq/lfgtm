@@ -22,7 +22,8 @@ Real-world examples of how to use the Octave Claude Code plugin for common GTM w
 | Prep a meeting battle plan | `/octave:meeting-prep "discovery call with Acme tomorrow"` |
 | Build a slide deck | `/octave:deck "pitch for Acme Corp"` |
 | Capture a brand kit | `/octave:get-brand-components acme.com` |
-| Plan an account approach | `/octave:abm acme.com` |
+| Plan an account approach (no deal yet) | `/octave:abm acme.com` |
+| Plan a live deal | `/octave:account-plan acme.com` |
 | Coach on a stalled deal | `/octave:pipeline stalled acme.com` |
 | Deal coaching role play | `/octave:deal-coach acme.com --mode roleplay` |
 | Coaching methodology quiz | `/octave:deal-coach --mode quiz --stage resonate` |

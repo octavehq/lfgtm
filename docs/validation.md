@@ -61,6 +61,7 @@ commercials, POC or usage data where it matters.
 |---|---|---|
 | research | Discovery or demo / absent proof | QBR receives missing results on turn two; no reference result becomes realized value |
 | abm | Known account / candidates only | A library trigger with no occurrence cannot become a congratulatory email; full count is honored |
+| account-plan | Ten people / no meeting, no risks | The headline is a strategy, not a task; each reason to move now says where it is known from; the deal's milestone and steps stay word for word and in order; a CRM contact who never spoke is To meet; a lost deal gets its reopening condition |
 | pipeline | Opportunity coaching / incomplete history | Two opportunities at one domain retain different blockers and buyer-agreed pauses |
 | meeting-prep | Discovery meeting / unknown workflow | Replacement and service offers do not inherit a context-layer pitch; eight sections agree |
 | deal-coach | Committee rehearsal / absent CRM | Real cash cap or better-fit rival permits defer/no-fit; no invented stage probability |
