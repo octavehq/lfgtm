@@ -116,13 +116,13 @@ If your Codex version does not support plugin marketplaces, clone the complete r
 
 ## Configure your Octave MCP server
 
-Add your workspace's MCP server (one per workspace):
+Add the Octave MCP server and sign in with your Octave account:
 
 \`\`\`bash
-codex mcp add octave-acme --url https://mcp.octavehq.com/mcp?ctx=<context>
+codex mcp add octave --url https://mcp.octavehq.com/mcp
 \`\`\`
 
-Use any name starting with \`octave-\`. Skills detect the Octave server from available tools.
+Skills detect the Octave server from available tools. A server you already added keeps working.
 
 ## Skills
 

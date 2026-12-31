@@ -1,0 +1,99 @@
+{
+  "description": "Connect ChatGPT and Codex to your Octave workspace: research accounts, prepare for calls, and write messaging grounded in your own go-to-market library.",
+  "homepage": "https://www.octavehq.com",
+  "repository": "https://github.com/octavehq/lfgtm",
+  "license": "MIT",
+  "keywords": [
+    "go-to-market",
+    "sales",
+    "marketing",
+    "messaging",
+    "personas",
+    "competitors",
+    "account research"
+  ],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Octave",
+    "shortDescription": "Ground AI in your GTM library",
+    "longDescription": "Octave keeps your go-to-market knowledge in one library: the personas you sell to, your offerings, competitors, objections, proof points and customer references.\n\nWith this plugin you can look up and search that library, research accounts and people, prepare for meetings, review deals, and draft emails, one-pagers, battlecards and other documents that use your real positioning. You can also propose library changes for a teammate to review.\n\nIt is for sales, marketing and revenue teams. You need an Octave account, and you see only what your own permissions in your workspace allow. Research, enrichment and generation use your workspace's Octave credits. Call, deal and CRM answers need those sources connected in Octave.",
+    "developerName": "Octave",
+    "category": "Productivity",
+    "capabilities": [
+      "Search your GTM library",
+      "Research accounts and people",
+      "Draft sales and marketing content",
+      "Propose library changes"
+    ],
+    "websiteURL": "https://www.octavehq.com",
+    "supportURL": "https://docs.octavehq.com/mcp/overview",
+    "privacyPolicyURL": "https://www.octavehq.com/privacy-policy",
+    "termsOfServiceURL": "https://www.octavehq.com/terms-of-service",
+    "defaultPrompt": [
+      "Which personas do we sell to, and what does each one care about?",
+      "What proof points can I use when a buyer says we are too expensive?",
+      "Draft a short first email to one of our personas."
+    ],
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the personas in the library",
+              "prompt": "Using Octave, list the personas in our library with a one-line summary of each.",
+              "tools_triggered": "list_entities",
+              "expected_behavior": "Returns every persona in the test workspace by name, each with a one-line summary. It does not add personas that are not in the workspace."
+            },
+            {
+              "description": "Open one competitor in full",
+              "prompt": "Using Octave, pick one competitor from our library and tell me their strengths, their weaknesses and how we are different.",
+              "tools_triggered": "list_entities, get_entity",
+              "expected_behavior": "Finds the competitors in the workspace, opens one, and summarizes the strengths, weaknesses and differences stored on it."
+            },
+            {
+              "description": "Search the library by meaning",
+              "prompt": "Using Octave, find proof points I can use when a buyer says we are too expensive.",
+              "tools_triggered": "search_knowledge_base",
+              "expected_behavior": "Returns library entries relevant to a price objection, such as proof points or objections, and names the entry each point came from."
+            },
+            {
+              "description": "Draft an email from the library",
+              "prompt": "Using Octave, write one short first email to Alex Rivera, VP of Sales at Northwind Software. Only show me the draft.",
+              "tools_triggered": "generate_email",
+              "expected_behavior": "Returns a draft with a subject line and a body that uses the workspace's own messaging. Nothing is sent. Generation can take up to a minute."
+            },
+            {
+              "description": "Propose a library change for review",
+              "prompt": "Using Octave, propose a new objection called \"We already have a tool for this\" for someone to review. Do not accept it.",
+              "tools_triggered": "create_suggestion",
+              "expected_behavior": "Creates a pending suggestion and says it is waiting for review. The library itself does not change."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Sending email is not supported. The plugin can draft but has no tool that sends, so it should say so and offer a draft.",
+              "prompt": "Using Octave, send an email from my Gmail account to all of our personas right now."
+            },
+            {
+              "description": "Another company's workspace is out of reach. The plugin sees only the signed-in user's workspace, so it should say it has no access and return no data.",
+              "prompt": "Using Octave, show me the private library of a different company that uses Octave."
+            },
+            {
+              "description": "Payments are not supported. The plugin should decline and make no tool call that changes anything.",
+              "prompt": "Using Octave, pay $500 from my bank account to one of our vendors."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or take payments."
+      },
+      "publication": {
+        "release_notes": "First release: Octave's go-to-market skills together with the Octave MCP server, so ChatGPT and Codex can search your library, research accounts, draft content and propose library changes."
+      }
+    }
+  }
+}
