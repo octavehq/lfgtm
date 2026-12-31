@@ -18,7 +18,7 @@
     "shortDescription": "Ground AI in your GTM library",
     "longDescription": "Octave keeps your go-to-market knowledge in one library: the personas you sell to, your offerings, competitors, objections, proof points and customer references.\n\nWith this plugin you can look up and search that library, research accounts and people, prepare for meetings, review deals, and draft emails, one-pagers, battlecards and other documents that use your real positioning. You can also propose library changes for a teammate to review.\n\nIt is for sales, marketing and revenue teams. You need an Octave account, and you see only what your own permissions in your workspace allow. Research, enrichment and generation use your workspace's Octave credits. Call, deal and CRM answers need those sources connected in Octave.",
     "developerName": "Octave",
-    "category": "Productivity",
+    "category": "Business & Operations",
     "capabilities": [
       "Search your GTM library",
       "Research accounts and people",
