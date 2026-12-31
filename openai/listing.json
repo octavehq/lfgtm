@@ -56,13 +56,13 @@
             },
             {
               "description": "Search the library by meaning",
-              "prompt": "Using Octave, find proof points I can use when a buyer says we are too expensive.",
+              "prompt": "Using Octave, find proof points I can use when a buyer asks who already trusts us.",
               "tools_triggered": "search_knowledge_base",
-              "expected_behavior": "Returns library entries relevant to a price objection, such as proof points or objections, and names the entry each point came from."
+              "expected_behavior": "Returns library entries relevant to customer trust, such as proof points, and names the entry each point came from."
             },
             {
               "description": "Draft an email from the library",
-              "prompt": "Using Octave, write one short first email to Alex Rivera, General Counsel at Northwind Software. Only show me the draft.",
+              "prompt": "Using Octave, write one short first email to Alex Rivera, VP of Engineering at Northwind Streaming. Only show me the draft.",
               "tools_triggered": "generate_email",
               "expected_behavior": "Returns a draft with a subject line and a body that uses the workspace's own messaging. Nothing is sent. Generation can take up to a minute."
             },
