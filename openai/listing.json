@@ -62,7 +62,7 @@
             },
             {
               "description": "Draft an email from the library",
-              "prompt": "Using Octave, write one short first email to Alex Rivera, VP of Sales at Northwind Software. Only show me the draft.",
+              "prompt": "Using Octave, write one short first email to Alex Rivera, General Counsel at Northwind Software. Only show me the draft.",
               "tools_triggered": "generate_email",
               "expected_behavior": "Returns a draft with a subject line and a body that uses the workspace's own messaging. Nothing is sent. Generation can take up to a minute."
             },
