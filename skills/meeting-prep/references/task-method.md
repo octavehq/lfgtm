@@ -45,7 +45,7 @@ If a tool is unavailable or empty, name the gap once in the source notes and con
 ## 2. Resolve the context (internal, not printed as a table)
 
 1. **People.** Each attendee's title, persona and buying role, and which personas the strategy expects at this stage that are absent. Flag a title that contradicts the call. When no persona resolves for a title, say so, pick the nearest persona by buying role, and label it "nearest persona, low confidence"; never present it as the person's persona.
-2. **Where the buyer is.** What they said they want and their next decision, in their words. Commitments either side made.
+2. **Where the buyer is.** What they said they want and their next decision, in their words. Commitments either side made. Write each as who said they would do what, and on which date. The record seldom shows whether it was done (a document can be sent from anywhere, and a CRM task is often left open after the work is finished), so never call it owed, overdue, late, missed or undelivered: say "no reply or completion in the records I read" and ask the rep to confirm before they bring it up.
 3. **What they use instead,** in their words; where it works (concede) and where it breaks (test).
 4. **Lookalike set.** The closest won and lost deals (`find_similar_deals`) and what happened on their calls before they moved or stalled.
 5. **Expectations.** Per persona, what the persona raises at this stage in this segment and which answers came before deals that moved.
