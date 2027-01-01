@@ -645,6 +645,7 @@ The workspace's own company profile (singleton).
 │   ├── export-pdf.sh            # Export an HTML presentation to PDF
 │   ├── extract-pptx.py          # Extract content from .pptx for /octave:deck
 │   ├── build-codex.sh           # CI: generate the Codex plugin artifact
+│   ├── build-openai.sh          # Build the ZIP for OpenAI's plugin directory (docs/openai-plugin.md)
 │   └── build-cursor.sh          # CI: generate the Cursor plugin artifact
 ├── skills/                      # Skill definitions (each: SKILL.md + optional references/)
 │   ├── shared/                  # Cross-skill reference layer (editorial & information rules, presentation principles, review protocol, entity model, style presets, formats/) — not a skill

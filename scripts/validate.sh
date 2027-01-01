@@ -9,7 +9,8 @@ python3 -m unittest discover -s skills/get-brand-components/tests
 for script in scripts/*.sh skills/asset-manager/scripts/*.sh skills/get-brand-components/scripts/*.sh skills/shared/scripts/*.sh; do
   bash -n "$script"
 done
-bash scripts/build-codex.sh
+bash scripts/build-openai.sh
 bash scripts/build-cursor.sh
 python3 scripts/validate_package.py build/codex
+python3 scripts/validate_package.py build/openai
 python3 scripts/validate_package.py build/cursor

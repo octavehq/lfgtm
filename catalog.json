@@ -1119,7 +1119,7 @@
       ]
     },
     "generate": {
-      "version": "1.4.3",
+      "version": "1.4.4",
       "title": "Draft a message",
       "kind": "job",
       "about": [
@@ -1139,6 +1139,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.4.4",
+          "date": "2027-01-01",
+          "notes": "Asked to send an email or message, it says Octave only drafts and offers a draft, instead of asking who to send it to.",
+          "review": false
+        },
         {
           "version": "1.4.3",
           "date": "2026-12-05",
@@ -1521,7 +1527,7 @@
       ]
     },
     "library": {
-      "version": "1.2.5",
+      "version": "1.2.6",
       "title": "Look up or edit the library",
       "kind": "job",
       "about": [
@@ -1540,6 +1546,12 @@
         "get_entity_schema"
       ],
       "changelog": [
+        {
+          "version": "1.2.6",
+          "date": "2027-01-01",
+          "notes": "Asked to send an email or message, it says Octave only drafts and offers a draft, instead of asking who to send it to.",
+          "review": false
+        },
         {
           "version": "1.2.5",
           "date": "2026-12-05",

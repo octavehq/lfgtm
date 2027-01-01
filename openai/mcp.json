@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "octave": {
+      "url": "https://mcp.octavehq.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.octavehq.com/authorize",
+            "tokenUrl": "https://auth.octavehq.com/oauth2/v1/apps/token",
+            "registrationUrl": "https://mcp.octavehq.com/register",
+            "client": { "mode": "dcr" },
+            "resource": "https://mcp.octavehq.com/mcp"
+          }
+        }
+      }
+    }
+  }
+}
