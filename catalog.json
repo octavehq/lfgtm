@@ -1663,7 +1663,7 @@
       ]
     },
     "meeting-prep": {
-      "version": "1.4.0",
+      "version": "1.5.0",
       "title": "Prepare for a meeting",
       "kind": "job",
       "about": [
@@ -1688,6 +1688,12 @@
       ],
       "requiredTools": [],
       "changelog": [
+        {
+          "version": "1.5.0",
+          "date": "2026-12-31",
+          "notes": "The similar deals come from find_similar_deals, the same ranking the deal page shows, instead of a set the prep searches for itself. When few closed deals match closely, the prep says so and claims no pattern. It still chooses the set by hand when the meeting has no deal in the CRM or the tool is not available. A promise is written as who said what and when, never as owed or overdue.",
+          "review": false
+        },
         {
           "version": "1.4.0",
           "date": "2026-12-22",
