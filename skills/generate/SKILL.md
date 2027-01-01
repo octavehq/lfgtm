@@ -11,6 +11,8 @@ Read [the task method](references/task-method.md) before selecting context, clai
 
 Honor the named engine/agent; otherwise default to Octave native generation. Assistant Direct means the current assistant. Resolve channel, count, language, audience, offering, segment and playbook once. A singular email means one email. Use the same content packet and factual QA for every engine.
 
+Octave drafts messages; no Octave tool sends them. When asked to send an email or message, say first that Octave can't send it, then offer a draft the user can send themselves. Don't ask for recipients in order to send, and don't search the computer for a mail tool or account.
+
 Use [GTM context](../shared/gtm-context.md) for strategic tasks and [evidence and inputs](../shared/evidence-and-inputs.md) for material claims and missing facts. A narrow list/get or a render-only handoff does not require unrelated research. Read [host runtime](../shared/host-runtime.md) for available tools, portable resource paths, routing, and review fallback.
 
 Resolve current tool schemas before execution; use returned IDs and pagination. Inventory rows locate records; hydrate selected entities/resources before relying on their contents. Reuse supplied or inherited context and authorization. Ask grouped questions only for material unresolved inputs, continue independent work, incorporate replies, and recheck affected output.
